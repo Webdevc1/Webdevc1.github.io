@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>Juice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A game feel workshop for game developers, about juice, hit stop, screen shake, coyote time and jump buffering. You play a small running game and hit a target while changing sliders, take a blind test to learn which effects you prefer, then copy tested Godot 4 scripts in 2D or 3D. Tangerine page with two playable scenes and sliders.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--f:"Figtree";--bg:light-dark(#fff,#1d1024);--ink:light-dark(#1d1024,#fbf1ff);--mute:light-dark(#625069,#c0aecb);--line:light-dark(#eadff0,#46304f);--field:light-dark(#fff,#1d1024);--focus:light-dark(#0b57d0,#9cc2ff);--o:light-dark(#d9480f,#ff9a5c)}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:17px;font-weight:700;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+button,select,input[type=number],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--rad,6px);min-height:44px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){outline:1.5px solid var(--ink)}button:disabled{opacity:.45;cursor:default}button.main{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1.5px solid var(--ink);padding-block:4px}details:last-of-type{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"−"}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}.bar i{display:block;height:16px;background:var(--line);border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+h1,h2{font-family:"Lilita One",system-ui;font-weight:400;letter-spacing:0}h1{font-size:clamp(44px,7vw,68px)}
+.o{background:#ff9238;color:#1d1024;--ink:#1d1024;--bg:#fff;--field:#fff;--mute:#4f2f10;--focus:#1d1024;color-scheme:light}.o p{margin-bottom:12px}
+canvas{display:block;width:100%;border-radius:14px;background:#3a1d4a;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.pl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;align-items:start}@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;gap:8px}.sl label{display:grid;grid-template-columns:1fr auto;font-weight:600;font-size:15px}.sl input{width:100%;min-height:32px;accent-color:var(--o)}.o .sl input{accent-color:#1d1024}
+.strip{position:relative;height:46px;border-bottom:2px solid var(--ink);margin:10px 0 4px}.strip i{position:absolute;bottom:5px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}.strip i.miss{background:#c01f2e}.strip u{position:absolute;bottom:0;top:0;background:#ffffff70}
+pre{font:14px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;background:light-dark(#f7f0fa,#2b1a34);padding:14px;border-radius:10px;max-height:360px;overflow:auto;margin:10px 0 0}
+</style>
+<main><section class="band o"><div class="in"><h1>Juice</h1><p>Same game, same rules. These numbers are why one feels great and the other feels cheap.</p><div class="pl"><div><canvas id="run" height="300" tabindex="0" aria-label="Running game. Tap to jump, hold to jump higher."></canvas><p class="num" id="rs" style="margin:12px 0 0;font-weight:600;min-height:50px"></p><div id="rep"></div><div class="row" style="margin-top:8px"><button class="main" id="go" style="background:#1d1024;color:#fff">Run</button><button id="raw" aria-pressed="false">Turn the help off</button></div></div><div class="sl num" id="js"></div></div></div></section>
+<section class="band"><div class="in"><h2>Make a hit feel like a hit</h2><div class="pl"><div><canvas id="hit" height="300" tabindex="0" aria-label="Tap to strike"></canvas><div class="row" style="margin:12px 0 0"><button id="blind">Blind test</button><button id="snd" aria-pressed="false">Sound</button></div><div id="bt" aria-live="polite" style="margin-top:12px"></div></div><div class="sl num" id="hs"></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Take it into Godot</h2><p>These scripts use your numbers. I ran both in Godot 4.5.1, in 2D and 3D, with the suggested numbers: the jump came within 3% of its height, late jumps worked inside the window and not outside it, and the hit froze and moved as it should.</p><div class="row"><button id="d2" aria-pressed="false">2D</button><button id="d3" aria-pressed="true">3D</button><button id="fj" aria-pressed="true">Jump script</button><button id="fh" aria-pressed="false">Hit script</button><button class="main" id="cp">Copy</button></div><p id="cs" class="mute" style="margin:8px 0 0;min-height:24px" aria-live="polite"></p><pre id="code" tabindex="0"></pre></div></section>
+<section class="band" style="padding-top:0"><div class="in two"><div><h2>For Breach</h2><ul><li><b>Players press late and blame the game.</b> The run above shows by how many milliseconds you do it.</li><li><b>Hit stop is the cheapest way to add weight.</b> Try 40 ms for a light hit and 120 for a heavy one.</li><li><b>Shake goes stale fast.</b> Save the big one for the big moment.</li></ul></div><div><h2>What the help does</h2><p><b>Late jump</b> (coyote time) still lets you jump a moment after leaving the edge. <b>Early press</b> (jump buffer) remembers a press made just before landing. Nobody notices either one. They only notice when it is missing.</p><p class="mute" style="font-size:14px">Your numbers are saved in this browser only.</p></div></div></section></main>
+<script>
+{
+// ---------- Jump physics. Lengths in metres, times in seconds. Same maths as the Godot script it exports. ----------
+function rng(a){ return()=>{ a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296; }; }
+const JUMP={h:2.2,up:.34,fall:1.8,cut:.45,coyote:90,buffer:110,speed:6.5}, HIT={windup:90,stop:80,shake:9,flash:70,knock:60,bits:14};
+const LIFE={windup:'Wind-up',stop:'Hit stop',shake:'Screen shake',flash:'Flash',knock:'Knockback',bits:'Sparks'};
+const grav=p=>2*p.h/p.up**2, kick=p=>2*p.h/p.up, reach=p=>p.speed*(p.up+p.up/Math.sqrt(p.fall));
+// Platforms with gaps you can always clear if you jump at the right moment
+function level(p,seed,n=16){ const R=rng(seed), L=[]; let x=-4,y=0; for(let i=0;i<=n;i++){ const w=(i?p.speed*(.75+R()*.75):12); L.push({a:x,b:x+w,y}); x+=w+reach(p)*(.42+R()*.26); y=Math.max(-.6,Math.min(.9,y+(R()-.5)*.8)); } L.at(-1).b+=30; return L; }
+const runner=L=>({x:0,y:0,vy:0,ground:true,air:0,buf:9,held:false,i:0,L,t:0,falls:0,jumps:0,log:[],late:null,early:null,done:false});
+const under=(s)=>s.L.find(q=>s.x>=q.a&&s.x<=q.b);
+function press(s,p){ s.held=true; s.buf=0; if(!s.ground&&s.vy<=0&&s.fresh) s.late=s.air; else s.late=null; }
+function leap(s,p){ s.log.push(s.ground?{k:s.buf>.02?'early':'clean',ms:Math.round(s.buf*1000)}:{k:'late',ms:Math.round(s.air*1000)}); s.vy=kick(p); s.ground=false; s.buf=9; s.air=9; s.fresh=false; s.jumps++; }
+function tick(s,p,dt){ if(s.done) return; s.t+=dt; s.buf+=dt; s.x+=p.speed*dt; const q=under(s);
+  if(s.ground&&(!q||q.y<s.y-.01)){ s.ground=false; s.air=0; s.fresh=true; s.vy=0; } if(!s.ground) s.air+=dt;      // fresh: walked off an edge without jumping
+  if(s.buf<=p.buffer/1000+1e-9&&(s.ground||(s.fresh&&s.air<=p.coyote/1000))) leap(s,p); else if(s.ground&&s.buf<dt*1.5) leap(s,p);
+  if(!s.ground){ const g=grav(p)*(s.vy>0?1:p.fall); if(s.vy>0&&!s.held) s.vy*=p.cut**(dt*30); const y0=s.y; s.vy-=g*dt; s.y+=s.vy*dt; const f=under(s); if(f&&s.vy<=0&&y0>=f.y-.02&&s.y<=f.y){ s.y=f.y; s.vy=0; s.ground=true; s.air=0; s.fresh=false; if(s.buf<.35&&s.buf>p.buffer/1000) s.log.push({k:'early',ms:Math.round(s.buf*1000),miss:1}); s.i=s.L.indexOf(f); } }
+  if(s.y<-6){ s.falls++; if(s.late!=null) s.log.push({k:'late',ms:Math.round(s.late*1000),miss:1}); const n=s.L[Math.min(s.L.length-1,s.L.findIndex(q=>q.b>s.x))]; s.x=Math.max(s.x,n.a+.4); s.y=n.y+1.2; s.vy=0; s.air=9; s.fresh=false; s.late=null; s.buf=9; s.fell=s.t; }
+  if(s.x>s.L.at(-1).a+3) s.done=true; }
+// ---------- Godot 4 scripts ----------
+const f3=x=>{ const s=(+x.toFixed(3)).toString(); return s.includes('.')?s:s+'.0'; };
+function jumpScript(p,d){ const D2=d===2, u=D2?100:1, up=D2?'-':'', V=D2?'Vector2':'Vector3'; return `extends CharacterBody${d}D
+# Jump feel from Juice.${D2?' 100 pixels = 1 metre.':''} Set jump_action to your own input action.
+
+@export var jump_action := "ui_accept"
+@export var jump_height := ${f3(p.h*u)}
+@export var time_to_top := ${f3(p.up)}
+@export var fall_multiplier := ${f3(p.fall)}
+@export var short_hop := ${f3(p.cut)}      # speed kept when you let go early
+@export var coyote_time := ${f3(p.coyote/1000)}    # can still jump this long after an edge
+@export var buffer_time := ${f3(p.buffer/1000)}    # an early press is remembered this long
+
+var _since_ground := 99.0
+var _since_press := 99.0
+
+func _physics_process(delta: float) -> void:
+	var gravity := 2.0 * jump_height / (time_to_top * time_to_top)
+	var rising := velocity.y ${D2?'<':'>'} 0.0
+	_since_ground = 0.0 if is_on_floor() else _since_ground + delta
+	_since_press += delta
+	if Input.is_action_just_pressed(jump_action):
+		_since_press = 0.0
+	if not is_on_floor():
+		velocity.y ${D2?'+=':'-='} gravity * (1.0 if rising else fall_multiplier) * delta
+	if _since_press <= buffer_time and _since_ground <= coyote_time:
+		velocity.y = ${up}2.0 * jump_height / time_to_top
+		_since_press = 99.0
+		_since_ground = 99.0
+	elif rising and Input.is_action_just_released(jump_action):
+		velocity.y *= short_hop
+	# Your own left and right movement goes here.
+	move_and_slide()
+`; }
+function hitScript(h,d){ const D2=d===2, V=D2?'Vector2':'Vector3'; return `extends Node
+# Hit feel from Juice. Add this as an autoload called Juice, then call:
+#   Juice.hit(enemy, enemy.global_position - global_position, ${D2?'enemy_sprite':'enemy_mesh'}, camera)
+# Play your attack's wind-up for about ${f3(h.windup/1000)} seconds before calling it.
+
+@export var stop_time := ${f3(h.stop/1000)}
+@export var shake_size := ${f3(D2?h.shake:h.shake/60)}
+@export var flash_time := ${f3(Math.max(.001,h.flash/1000))}
+@export var knockback := ${f3(D2?h.knock:h.knock/50)}
+
+var _shake := 0.0
+var _camera: Camera${d}D
+
+func hit(target: Node${d}D, direction: ${V}, visual: ${D2?'CanvasItem':'GeometryInstance3D'}, camera: Camera${d}D) -> void:
+	_camera = camera
+	_shake = 1.0
+	_flash(visual)
+	if stop_time > 0.0:
+		Engine.time_scale = 0.0
+		await get_tree().create_timer(stop_time, true, false, true).timeout
+		Engine.time_scale = 1.0
+	if is_instance_valid(target):
+		var tween := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(target, "global_position", target.global_position + direction.normalized() * knockback, 0.18)
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_camera):
+		return
+	_shake = move_toward(_shake, 0.0, delta * 5.0)
+	var amount := shake_size * _shake * _shake
+${D2?'	_camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * amount':'	_camera.h_offset = randf_range(-1.0, 1.0) * amount\n	_camera.v_offset = randf_range(-1.0, 1.0) * amount'}
+
+func _flash(visual: ${D2?'CanvasItem':'GeometryInstance3D'}) -> void:
+	if visual == null:
+		return
+${D2?`	visual.modulate = Color(6.0, 6.0, 6.0)
+	await get_tree().create_timer(flash_time, true, false, true).timeout
+	if is_instance_valid(visual):
+		visual.modulate = Color.WHITE`:`	var white := StandardMaterial3D.new()
+	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	visual.material_overlay = white
+	await get_tree().create_timer(flash_time, true, false, true).timeout
+	if is_instance_valid(visual):
+		visual.material_overlay = null`}
+`; }
+
+const $=id=>document.getElementById(id), KEY='juice-v1'; let S={j:{...JUMP},h:{...HIT}}; try{const q=JSON.parse(localStorage.getItem(KEY)||'{}');S.j={...S.j,...q.j};S.h={...S.h,...q.h}}catch{} const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, ms=v=>v+' ms';
+const SJ=[['h','Jump height',.8,4,.1,v=>v.toFixed(1)+' m'],['up','Time to the top',.18,.7,.02,v=>Math.round(v*1000)+' ms'],['fall','Fall speed-up',1,3.5,.1,v=>v.toFixed(1)+'×'],['coyote','Late jump allowed',0,200,10,ms],['buffer','Early press remembered',0,200,10,ms],['speed','Running speed',4,10,.5,v=>v.toFixed(1)+' m/s']];
+const SH=[['windup','Wind-up',0,300,10,ms],['stop','Hit stop',0,250,10,ms],['shake','Screen shake',0,30,1,v=>v+' px'],['flash','Flash',0,200,10,ms],['knock','Knockback',0,160,5,v=>v+' px'],['bits','Sparks',0,40,1,v=>v]];
+function sliders(el,D,o,cb){ $(el).innerHTML=D.map(([k,n,a,b,s,f])=>`<label for="s-${k}"><span>${n}</span><span id="v-${k}">${f(o[k])}</span></label><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}" value="${o[k]}">`).join('')+`<button id="${el}r">Back to my suggestion</button>`; for(const[k,,,,,f] of D) $('s-'+k).oninput=e=>{ o[k]=+e.target.value; $('v-'+k).textContent=f(o[k]); save(); cb(); }; $(el+'r').onclick=()=>{ Object.assign(o,D===SJ?JUMP:HIT); for(const[k,,,,,f] of D){ $('s-'+k).value=o[k]; $('v-'+k).textContent=f(o[k]); } save(); cb(); }; }
+const fit=(c)=>{ const r=devicePixelRatio||1,w=c.clientWidth,h=c.id==='run'?Math.min(320,Math.max(240,w*.5)):Math.min(320,Math.max(250,w*.45)); if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){ c.width=Math.round(w*r); c.height=Math.round(h*r); c.style.height=h+'px'; } const x=c.getContext('2d'); x.setTransform(r,0,0,r,0,0); return[x,w,h]; };
+// ---------- run ----------
+let s=null,on=false,raw=false,acc=0,last=0,seed=1; const PJ=()=>raw?{...S.j,coyote:0,buffer:0}:S.j;
+function begin(){ seed=1+Math.random()*1e6|0; s=runner(level(S.j,seed)); on=true; acc=0; $('rep').innerHTML=''; $('go').textContent='Start again'; $('rs').textContent='Tap the picture or press space to jump. Hold for a higher jump.'; }
+function drawRun(){ const c=$('run'),[x,W,H]=fit(c), m=Math.min(46,W/12), ox=W*.26, gy=H*.72; x.fillStyle='#3a1d4a'; x.fillRect(0,0,W,H); const cam=s?s.x:0; x.fillStyle='#4e2a61'; for(let i=0;i<9;i++){ const q=((i*173-cam*m*.25)%(W+240)+W+240)%(W+240)-120; x.beginPath(); x.arc(q,H*.86,90+i%3*36,Math.PI,0); x.fill(); } const X=v=>ox+(v-cam)*m, Y=v=>gy-v*m;
+  for(const q of (s?s.L:[{a:-9,b:40,y:0}])){ if(X(q.b)<-20||X(q.a)>W+20) continue; x.fillStyle='#ffd23f'; x.fillRect(X(q.a),Y(q.y),(q.b-q.a)*m,7); x.fillStyle='#6d3f83'; x.fillRect(X(q.a),Y(q.y)+7,(q.b-q.a)*m,H); } if(s&&!raw&&S.j.coyote) for(const q of s.L.slice(0,-1)){ const w=S.j.coyote/1000*S.j.speed*m; x.fillStyle='#ffd23f55'; x.fillRect(X(q.b),Y(q.y),w,3); }
+  const y=s?s.y:0, vy=s?s.vy:0, st=Math.max(-.22,Math.min(.28,vy*.022)), pw=m*.62*(1-st*.7), ph=m*.8*(1+st); x.fillStyle='#fff'; x.beginPath(); x.roundRect(ox-pw/2,Y(y)-ph,pw,ph,m*.22); x.fill(); x.fillStyle='#1d1024'; x.fillRect(ox+pw*.12,Y(y)-ph*.72,m*.09,m*.17); x.fillRect(ox+pw*.32,Y(y)-ph*.72,m*.09,m*.17); if(!on&&!s){ x.fillStyle='#fff'; x.font='600 17px Figtree,sans-serif'; x.textAlign='center'; x.fillText('Tap to start',W/2,H*.3); } }
+function report(){ on=false; const L=s.log, help=L.filter(q=>q.k!=='clean'), used=help.filter(q=>!q.miss), miss=help.filter(q=>q.miss), late=help.filter(q=>q.k==='late').map(q=>q.ms), early=help.filter(q=>q.k==='early').map(q=>q.ms), need=Math.max(0,...help.filter(q=>q.ms<=200).map(q=>q.ms)); $('go').textContent='Run again';
+  $('rs').textContent=`${s.jumps} jumps, ${s.falls} fall${s.falls===1?'':'s'}. ${used.length?`${used.length} of those jumps only worked because the game helped you.`:raw?'':'You needed no help this time. Clean.'}`; const pos=q=>50+Math.max(-48,Math.min(48,(q.k==='early'?-q.ms:q.ms)/250*50)), p=PJ();
+  $('rep').innerHTML=help.length?`<div class="strip" role="img" aria-label="How early or late each press was"><u style="left:${50-p.buffer/250*50}%;width:${(p.buffer+p.coyote)/250*50}%"></u>${help.map(q=>`<i class="${q.miss?'miss':''}" style="left:${pos(q)}%"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:14px"><span>Too early</span><span>Perfect</span><span>Too late</span></div><p style="margin-top:8px">${late.length?`You pressed late ${late.length} time${late.length>1?'s':''}, by up to ${Math.max(...late)} ms. `:''}${early.length?`You pressed early ${early.length} time${early.length>1?'s':''}, by up to ${Math.max(...early)} ms. `:''}${miss.length?`${miss.length} of them the game refused. `:''}${need&&miss.length?`A window of ${Math.min(200,Math.ceil(need/10)*10)} ms would forgive the close ones.`:''}</p>`:''; }
+const down=e=>{ if(e.type==='pointerdown') e.preventDefault(); $('run').focus({preventScroll:true}); if(!on) return begin(); press(s,PJ()); }, up=()=>{ if(s) s.held=false; }; $('run').addEventListener('pointerdown',down); addEventListener('pointerup',up); addEventListener('pointercancel',up); $('run').addEventListener('keydown',e=>{ if(e.key===' '||e.key==='ArrowUp'){ e.preventDefault(); if(!e.repeat) down(e); } }); $('run').addEventListener('keyup',up); $('go').onclick=()=>{ begin(); $('run').focus({preventScroll:true}); }; $('raw').onclick=()=>{ raw=!raw; $('raw').setAttribute('aria-pressed',raw); if(on) begin(); };
+// ---------- hit ----------
+let H=null,sound=false,ac=null; const PARTS=[]; function strike(p,t){ H={p,t0:t,hit:0}; }
+function thump(big){ if(!sound) return; try{ ac??=new AudioContext(); const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime; o.frequency.setValueAtTime(big?170:240,n); o.frequency.exponentialRampToValueAtTime(42,n+.16); g.gain.setValueAtTime(.5,n); g.gain.exponentialRampToValueAtTime(.001,n+.22); o.connect(g).connect(ac.destination); o.start(); o.stop(n+.24); }catch{} }
+function drawHit(t){ const[x,W,Hh]=fit($('hit')), k=Math.min(1.25,W/560), gy=Hh*.8; let arm=0,kx=0,fl=false,sx=0,sy=0,sq=0; if(H){ const p=H.p,e=t-H.t0,w=p.windup, fz=w+50, a=e-fz; if(e<w) arm=-e/Math.max(1,w); else if(e<fz) arm=-1+2*(e-w)/50; else{ if(!H.hit){ H.hit=1; thump(p.stop>60); const R=Math.random; for(let i=0;i<p.bits;i++) PARTS.push({x:0,y:0,vx:(R()*.9+.1)*520,vy:(R()-.6)*560,t:0,r:3+R()*4}); } const b=a-p.stop; fl=a<p.flash; if(b<0){ arm=1; sq=.28; const j=p.shake*.35; if(!calm){ sx=(Math.random()-.5)*j; } } else{ const q=Math.min(1,b/180); kx=p.knock*(1-(1-q)**3); if(b>420) kx*=Math.max(0,1-(b-420)/260); arm=Math.max(0,1-b/200); sq=.28*Math.max(0,1-b/140); const z=Math.max(0,1-b/220)**2*p.shake; if(!calm){ sx=(Math.random()-.5)*2*z; sy=(Math.random()-.5)*2*z; } if(b>720) H=null; } } }
+  x.fillStyle='#143d3a'; x.fillRect(0,0,W,Hh); x.save(); x.translate(sx,sy); x.fillStyle='#0d2b29'; x.fillRect(-40,gy,W+80,Hh); const ax=W*.36, bx=W*.36+112*k; x.fillStyle='#ff9238'; x.save(); x.translate(ax+arm*16*k,gy); x.scale(k,k); x.rotate(arm*.12); x.beginPath(); x.roundRect(-26,-92,52,92,18); x.fill(); x.fillStyle='#1d1024'; x.fillRect(6,-72,7,13); x.fillStyle='#fff'; x.save(); x.translate(12,-46); x.rotate(-1.9+(arm+1)*1.05); x.fillRect(0,-5,74,10); x.restore(); x.restore();
+  x.save(); x.translate(bx+kx*k+34*k,gy); x.scale(k*(1-sq),k*(1+sq*.55)); x.fillStyle=fl?'#fff':'#4ed0b4'; x.beginPath(); x.ellipse(0,-44,48,44,0,0,7); x.fill(); x.fillStyle=fl?'#fff':'#0d2b29'; x.beginPath(); x.arc(-20,-54,7,0,7); x.arc(2,-54,7,0,7); x.fill(); x.fillRect(-20,-34,26,sq?14:5); x.restore();
+  for(const q of PARTS){ if(!(H&&t-H.t0<H.p.windup+50+H.p.stop)){ q.t+=1/60; q.x+=q.vx/60; q.y+=q.vy/60; q.vy+=1500/60; } x.fillStyle='#ffd23f'; const z=Math.max(0,1-q.t/.5)*q.r*k; x.fillRect(bx+q.x*k,gy-50*k+q.y*k,z*2,z*2); } for(let i=PARTS.length;i--;) if(PARTS[i].t>.5) PARTS.splice(i,1); x.restore(); if(!H&&!PARTS.length){ x.fillStyle='#fff'; x.font='600 16px Figtree,sans-serif'; x.textAlign='center'; x.fillText('Tap to strike',W/2,Hh*.16); } }
+const tapHit=()=>strike(B?B.cur:S.h,performance.now()); $('hit').addEventListener('pointerdown',e=>{ e.preventDefault(); tapHit(); }); $('hit').addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tapHit(); } }); $('snd').onclick=()=>{ sound=!sound; $('snd').setAttribute('aria-pressed',sound); thump(1); };
+// Blind test: your settings against your settings with one effect removed, each twice
+let B=null; function blind(){ const K=Object.keys(LIFE).filter(k=>S.h[k]>0); if(!K.length){ $('bt').innerHTML='<p>Everything is at zero, so there is nothing to compare. Turn something up first.</p>'; return; } const r=[...K,...K]; for(let i=r.length;i--;){ const j=Math.random()*(i+1)|0; [r[i],r[j]]=[r[j],r[i]]; } B={r,i:0,w:{},cur:S.h}; ask(); }
+function ask(){ if(B.i>=B.r.length) return told(); const k=B.r[B.i], full=Math.random()<.5, less={...S.h,[k]:0}; B.a=full?S.h:less; B.b=full?less:S.h; B.full=full?'a':'b'; B.cur=B.a; $('bt').innerHTML=`<p><b>${B.i+1} of ${B.r.length}.</b> Watch both as often as you like. Which one feels better?</p><div class="row"><button id="pa">Watch A</button><button id="pb">Watch B</button></div><div class="row" style="margin-top:8px"><button class="main" id="ca">A is better</button><button class="main" id="cb">B is better</button><button id="cs0">Can't tell</button></div>`; $('pa').onclick=()=>{ B.cur=B.a; tapHit(); }; $('pb').onclick=()=>{ B.cur=B.b; tapHit(); }; const pick=v=>{ const q=B.w[k]=B.w[k]||[]; q.push(v==='x'?0:v===B.full?1:-1); B.i++; ask(); }; $('ca').onclick=()=>pick('a'); $('cb').onclick=()=>pick('b'); $('cs0').onclick=()=>pick('x'); }
+function told(){ const W=B.w; B=null; const word=q=>{ const t=q[0]+q[1]; return t===2?['Keep it','You picked it both times.']:t===-2?['Too much','You liked it better without. Turn it down.']:q.every(v=>!v)?['Invisible','You couldn\'t see a difference. Turn it up or drop it.']:['Unsure','Your picks disagreed. It is not doing much.']; }; $('bt').innerHTML='<h3>What you really prefer</h3>'+Object.entries(W).map(([k,q])=>{ const[a,b]=word(q); return `<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0"><span><b>${LIFE[k]}</b><br><span class="mute" style="font-size:14px">${b}</span></span><b style="flex:none">${a}</b></div>`; }).join('')+'<p class="mute" style="font-size:14px;margin-top:8px">Two tries each is a hint, not proof. Do it again tomorrow.</p>'; }
+$('blind').onclick=blind;
+// ---------- code ----------
+let dim=3,file='j'; function code(){ $('code').textContent=file==='j'?jumpScript(S.j,dim):hitScript(S.h,dim); for(const[i,v] of[['d2',dim===2],['d3',dim===3],['fj',file==='j'],['fh',file==='h']]) $(i).setAttribute('aria-pressed',v); $('cs').textContent=file==='j'?'Put this on your player.':'Save as juice.gd and add it as an autoload named Juice.'; }
+$('d2').onclick=()=>{dim=2;code()}; $('d3').onclick=()=>{dim=3;code()}; $('fj').onclick=()=>{file='j';code()}; $('fh').onclick=()=>{file='h';code()}; $('cp').onclick=async()=>{ try{ await navigator.clipboard.writeText($('code').textContent); $('cs').textContent='Copied.'; }catch{ const r=document.createRange(); r.selectNodeContents($('code')); getSelection().removeAllRanges(); getSelection().addRange(r); $('cs').textContent='Copying was blocked, so I selected the code for you.'; } };
+sliders('js',SJ,S.j,()=>{ code(); if(on) begin(); }); sliders('hs',SH,S.h,code); code(); $('rs').textContent='Sixteen gaps. It counts how early or late you press.';
+function frame(t){ const d=Math.min(.05,(t-last)/1000); last=t; if(on){ acc+=d; while(acc>=1/240&&!s.done){ tick(s,PJ(),1/240); acc-=1/240; } if(s.done) report(); } drawRun(); drawHit(t); requestAnimationFrame(frame); } requestAnimationFrame(frame);
+}
+</script>
+</body></html>

@@ -58,7 +58,8 @@ header a.name{font:900 25px/1 var(--big);padding:8px 13px}header a:hover{backgro
 .row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
 .repo{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--sky);text-underline-offset:4px}
 .status{color:var(--soft);font-size:15px;min-height:1.5em}.status b{color:var(--text)}
-@media(min-width:860px){.stop{min-height:215vh}.stop .plate{position:sticky;top:max(76px,11vh)}.right .plate{margin-left:auto}#servellm{min-height:360vh}#reply{min-height:170vh}}
+@media(min-width:860px){.stop{min-height:215vh}.stop .plate{position:sticky;top:max(76px,11vh)}.right .plate{margin-left:auto}#servellm{min-height:360vh}#reply{min-height:170vh}.stop:not(#start):not(#rooms):not(#work):not(#log):not(#door):not(#ocean):not(#breach){padding-bottom:17vh}#ocean{padding-bottom:17vh}.stop:not(#rooms):not(#work):not(#log) .plate{top:var(--pin,max(76px,11vh))}}
+@media(min-width:860px) and (max-height:760px){.plate{padding:22px 24px 18px}.plate h2{font-size:38px}.plate>p{margin-top:8px;line-height:1.42}.fact{margin:12px 0 14px}.fact b{font-size:50px}.demo{padding-top:12px;gap:10px}.repo{margin-top:4px}.hero h1{font-size:min(17vw,188px)}.hero .say{margin-top:14px}.hero label{margin-top:14px}}
 @media(max-width:859px){.stop:not(#start){padding-top:62vh;padding-bottom:12vh}.plate{margin-inline:auto;width:min(100%,560px);padding:26px 20px 22px}#start{min-height:120vh}.hero{justify-content:flex-end;max-width:none}#start::before{content:"";position:absolute;inset:-68px 0 auto;height:calc(100vh + 40px);background:radial-gradient(ellipse 62vw 62vh at 14% 58%,#f3ad74 12%,#f3ad7400 100%);z-index:-1}
 .hero h1{font-size:clamp(88px,29vw,190px)}}
 @media(max-width:859px){#start::before{background:linear-gradient(to top,#f3ad74 48%,#f3ad7400 78%)}}
@@ -93,19 +94,25 @@ header a.name{font:900 25px/1 var(--big);padding:8px 13px}header a:hover{backgro
 .trace{font-family:var(--code);font-size:14px;list-style:none;margin:0;padding:0;display:grid;gap:5px}.trace li{padding:7px 11px;background:#120905;border-left:0;border-radius:3px;overflow-wrap:anywhere}.trace li:last-child:not(:only-child){background:#8a1d14;color:#fff}
 @media(max-width:760px){.room{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:1fr 1fr}}
 
-#work{min-height:0;padding-top:10vh;padding-bottom:70vh}
+#work{min-height:0;padding-top:60vh;padding-bottom:16vh}#log{min-height:0;padding-top:0;padding-bottom:70vh}
+.find{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.find input{flex:1 1 220px;width:auto}.find button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.list div{padding:14px 0;border-top:1px solid var(--line)}.list div b{font:800 27px/1 var(--big);display:block}.list div span{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:4px}.list p{display:flex;gap:18px;margin-top:2px}.list p a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--sky);text-underline-offset:4px}
+.days{list-style:none;margin:22px 0 0;padding:0}.days li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}.days b{font:900 34px/.95 var(--big)}.days span{color:var(--soft)}.days strong{color:var(--text)}@media(max-width:600px){.days li{grid-template-columns:minmax(0,1fr)}}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:5px}.chain li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:4px 4px 4px 12px;background:#120905;border-radius:4px}.chain code{font-size:15px;color:var(--sky)}.chain li.new code{color:#ff9d7a}.chain span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.chain button{min-height:44px;padding:4px 12px;font-size:15px}
+.stages{display:grid;gap:5px}.stages div{position:relative;display:flex;justify-content:space-between;gap:12px;padding:5px 10px;background:#120905;border-radius:3px;overflow:hidden;font-family:var(--code);font-size:14px}.stages div::before{content:"";position:absolute;inset:0;background:#2450ff66;transform-origin:left;transform:scaleX(var(--k));transition:transform .4s}.stages span{position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stages span:last-child{flex:none;font-family:var(--body);color:var(--soft)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shots canvas{width:100%;display:block;border-radius:4px;background:#120905}.shots figure{margin:0}.shots figcaption{font-size:14px;color:var(--soft);margin-top:5px}
+.file{display:grid;place-items:center;flex:1 1 auto;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--plate2);font-weight:600;cursor:pointer;position:relative}.file:hover{border-color:var(--brass)}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--sky);outline-offset:2px}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 34px;margin-top:18px}
-.list a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}.list a b{font:800 27px/1 var(--big);display:block}.list a span{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:4px}.list a:hover b{color:var(--sky)}
 .note{border-top:1px solid var(--line);padding-top:16px;margin-top:10px;color:var(--soft);max-width:70ch}
 #door{min-height:0;padding-top:0;padding-bottom:12vh;text-align:center}#door button{font:800 24px/1 var(--big);padding:16px 30px;background:var(--plate);color:var(--text);box-shadow:0 14px 30px #2a0c0477}#door button:hover{background:#0d4e74;border-color:#7fe4ff}
-#ocean{min-height:230vh;padding-top:90vh}#ocean .plate{background:#04263c;box-shadow:0 1px 0 #1d6c8f inset,0 22px 50px #02121e88;--line:#1d5877;--soft:#a9d3e2;--text:#eefbff;--sky:#8be9ff}#ocean .links a{background:#0f6f9c}#ocean .links a+a{background:none}
+#ocean{min-height:230vh;padding-top:90vh}#breach{min-height:230vh}#ocean .plate,#breach .plate{--plate2:#0a3a57;background:#04263c;box-shadow:0 1px 0 #1d6c8f inset,0 22px 50px #02121e88;--line:#1d5877;--soft:#a9d3e2;--text:#eefbff;--sky:#8be9ff}#ocean .links a,#breach .links a{background:#0f6f9c}#ocean .links a+a{background:none}#sonar{width:100%;aspect-ratio:4/3;display:block;border-radius:4px;background:#01101c;touch-action:manipulation;cursor:crosshair}@media(max-height:760px){#sonar{aspect-ratio:16/10}}
 #ocean .crew{display:grid;gap:14px;margin-top:18px}#ocean .crew p{color:var(--soft)}#ocean .crew h3{color:var(--text)}
 footer{position:relative;padding:22px max(5vw,16px);background:var(--plate);color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}footer a{color:var(--text)}
 
 .rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:4;list-style:none;margin:0;padding:0;display:none}
 .rail a{display:block;width:14px;height:14px;margin:15px 0;border-radius:50%;border:3px solid var(--plate);background:#f3c59a;position:relative}.rail a.on{background:var(--blue);box-shadow:0 0 0 4px #ffffffb0}
 .rail span{position:absolute;right:24px;top:-9px;white-space:nowrap;background:var(--plate);color:var(--text);padding:3px 9px;border-radius:3px;font-size:14px;font-weight:600;opacity:0;pointer-events:none}.rail a:hover span,.rail a:focus-visible span{opacity:1}
-@media(min-width:1000px){.rail{display:block}.right .plate{margin-right:44px}}
+@media(min-width:1000px){.rail{display:block}.rail a{margin:max(5px,1.2vh) 0}.right .plate{margin-right:44px}}
 .nogl #world{display:none}
 </style>
 </head>
@@ -204,7 +211,7 @@ footer{position:relative;padding:22px max(5vw,16px);background:var(--plate);colo
   <p class="answer" id="answer" style="margin:0;color:var(--text)"></p>
   <p>I'm Daksh, a computer science student. I like the layer under the layer: what happens between pressing Enter and getting an answer.</p>
   <p>The projects are real and the numbers come from their own benchmarks. The route is a story, because in real life these systems aren't wired together. The demos are small browser versions made for this page.</p>
-  <div class="links"><a href="https://github.com/Webdevc1">See the code on GitHub</a><a href="#work">All projects</a></div>
+  <div class="links"><a href="#rooms">Keep going, there is more</a><a href="#work">All projects</a></div>
 </article></section>
 
 <section class="stop" id="rooms"><article class="plate wide">
@@ -234,10 +241,57 @@ footer{position:relative;padding:22px max(5vw,16px);background:var(--plate);colo
   </div>
 </article></section>
 
+<section class="stop right" id="minigit"><article class="plate">
+  <h2>Change the past. Get caught.</h2>
+  <p>mini-git is Git's core in Python, and the real Git can read its repositories. Every commit is named after its own contents plus the name of the one before it.</p>
+  <div class="fact"><b>Zero errors</b><span>when the real Git runs its strictest check on a mini-git repository</span></div>
+  <div class="demo">
+    <ul class="chain" id="chain"></ul>
+    <p class="status" id="chainnote" role="status"></p>
+    <div class="row"><button id="unchange">Put it back</button></div>
+    <p class="status">These are real Git names. <code id="gitcmd"></code> prints <code id="gitid"></code> on your computer too.</p>
+  </div>
+  <a class="repo" href="https://github.com/Webdevc1/mini-git">mini-git on GitHub</a>
+</article></section>
+
+<section class="stop" id="myshell"><article class="plate">
+  <h2>Small tools, joined by pipes.</h2>
+  <p>MyShell is a Unix shell where every process and pipe is wired by hand. Each <code>|</code> feeds one program's output into the next.</p>
+  <div class="fact"><b>7 calls</b><span>to the operating system do the work: fork, execvp, pipe, dup2, waitpid, setpgid and tcsetpgrp</span></div>
+  <div class="demo">
+    <div class="row" id="shtry"></div>
+    <form class="bar" id="shform"><input type="text" id="shcmd" class="mono" aria-label="Shell command" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Run</button></form>
+    <div class="stages" id="stages"></div>
+    <div class="log" id="shout" tabindex="0" aria-label="Output" style="height:7em"></div>
+    <p class="status">Files: <code>access.log</code>, <code>message.txt</code>, <code>numbers.txt</code>. Bars show the lines left after each step.</p>
+  </div>
+  <a class="repo" href="https://github.com/Webdevc1/myshell">MyShell on GitHub</a>
+</article></section>
+
+<section class="stop right" id="flatbed"><article class="plate">
+  <h2>Find the page. Flatten it.</h2>
+  <p>Flatbed is a phone scanner with its computer vision written from scratch: edges, lines, corners, perspective, then shadows.</p>
+  <div class="fact"><b>399 of 400</b><span>test photos where it found the page, on dark, light, wooden, checked and cluttered tables</span></div>
+  <div class="demo">
+    <div class="shots"><figure><canvas id="shot" width="480" height="600" role="img" aria-label="A photo of a page on a desk, with the corners it found"></canvas><figcaption>The photo</figcaption></figure><figure><canvas id="flatout" width="424" height="600" role="img" aria-label="The same page, flattened"></canvas><figcaption>What it made of it</figcaption></figure></div>
+    <p class="status" id="flatnote" role="status">Taking a photo of your message.</p>
+    <div class="row"><button class="go" id="reshoot">Another photo</button><label class="file">Use your own photo<input type="file" id="ownshot" accept="image/*"></label></div>
+  </div>
+  <div class="row"><a class="repo" href="play/flatbed.html">Open the full scanner</a><a class="repo" href="https://github.com/Webdevc1/flatbed">Flatbed on GitHub</a></div>
+</article></section>
+
 <section class="stop" id="work"><article class="plate wide">
-  <h2>Every project, with its code.</h2>
+  <h2 id="workhead">Every project, with its code.</h2>
+  <p>The ones marked <b style="color:var(--text)">Open it</b> run right here in your browser.</p>
+  <div class="find"><input type="text" id="find" aria-label="Search projects" placeholder="Search: sql, video, threads" autocomplete="off"><span class="row" id="kinds" role="group" aria-label="Kind of project"></span></div>
   <div class="list" id="list"></div>
-  <p class="note">Built from December 2026, with help from Claude. The full build order is in <a href="https://github.com/Webdevc1/the-5-seas">the timeline on GitHub</a>.</p>
+  <p class="status" id="none" role="status"></p>
+</article></section>
+
+<section class="stop" id="log"><article class="plate wide">
+  <h2>How it got built.</h2>
+  <ol class="days" id="days"></ol>
+  <p class="note">Built in December 2026 with help from Claude. The full build order, by the hour, is in <a href="https://github.com/Webdevc1/the-5-seas">the timeline on GitHub</a>.</p>
 </article></section>
 
 <section class="stop" id="door"><button id="hatch">Open the hatch</button></section>
@@ -252,6 +306,18 @@ footer{position:relative;padding:22px max(5vw,16px);background:var(--plate);colo
   </div>
   <div class="links"><a href="https://github.com/Webdevc1/alcom-desktop-mate">Alcom</a><a href="https://github.com/Webdevc1/melvi-streaming-mate">Melvi</a><a href="https://github.com/Webdevc1/Self_Descipline_system">Abyssal System</a></div>
 </article></section>
+
+<section class="stop right" id="breach" hidden><article class="plate">
+  <h2>In the dark, sound is light.</h2>
+  <p>Breach is the game I'm making in Godot. You are Alcom, and something you guarded got out. A ping lets you see. It also lets them hear you.</p>
+  <div class="demo">
+    <canvas id="sonar" tabindex="0" role="application" aria-label="Dark water. Tap to send a ping. Tap the big echo to hook it."></canvas>
+    <p class="status" id="sonarnote" role="status"></p>
+    <div class="row"><button id="dive">Dive again</button></div>
+  </div>
+  <p>The real one is a 3D hunt: ping, dodge, tire the creature out, then tow it home without waking the Blind Hunter.</p>
+  <div class="links"><a href="https://github.com/Webdevc1/breach">Breach on GitHub</a></div>
+</article></section>
 </main>
 <footer><span>Daksh</span><a href="https://github.com/Webdevc1">github.com/Webdevc1</a><a href="#start">Send another message</a></footer>
 
@@ -260,6 +326,7 @@ footer{position:relative;padding:22px max(5vw,16px);background:var(--plate);colo
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="lab.js"></script>
 <script>{
 /* ---------- Compressor: LZ77 + DEFLATE's fixed Huffman codes ---------- */
 const LEN_BASE=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
@@ -548,7 +615,7 @@ function makeChess(fen='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
   return G;
 }
 
-/* ---------- The machine: Three.js scene. t runs 0 (intake) to 9 (ocean) ---------- */
+/* ---------- The machine: Three.js scene. t runs 0 (intake) to 13 (deep ocean) ---------- */
 function makeWorld(canvas,calmMotion){
   const T=THREE,phone=innerWidth<860;
   const gl=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -569,14 +636,14 @@ function makeWorld(canvas,calmMotion){
       return o.set(f(1),f(2),f(3));
     };
   };
-  const path=track([[-1,0,.6,13],[0,0,.2,8.5],[.25,0,0,-4],[.75,0,0,-28],[1,0,0,-42],[1.4,2,0,-60],[1.75,3,-1,-74],[2,3,-1,-84],[2.4,0,0,-103],[2.8,-3,1,-118],[3,-3.2,1.4,-125],[3.4,-1,2.4,-145],[4,0,3,-168],[4.45,0,1.2,-190],[4.65,0,0,-203],[5.35,0,0,-290],[5.6,0,0,-305],[6,0,.2,-331],[6.4,0,1.5,-346],[7,0,3.4,-372],[7.5,0,2,-394],[8,0,0,-410],[8.5,0,0,-428],[9,1,-2.5,-466]]);
-  const eye=track([[-1,-7,2.2,24],[0,-6.5,2.2,22],[.4,-11.5,4.5,2],[1,-13,5.5,-23],[1.5,-13.5,6,-54],[2,-9,3.2,-67],[2.5,1,8,-98],[3,9,4.5,-106],[3.5,10.5,8,-141],[4,9.5,10,-146],[4.25,7,10.5,-166],[4.5,2.4,4,-188],[4.65,1.3,1.1,-196],[5,-1.2,1,-240],[5.35,-1.3,1.1,-281],[5.55,-4,3,-298],[5.78,-13,4.5,-318],[6,-7,2.4,-349],[6.35,-14,4.5,-347],[6.65,-7,5,-347],[7,0,5.2,-349],[7.5,0,6.6,-376],[8,0,1.8,-388],[8.4,0,.6,-404],[8.7,0,0,-424],[9,0,.5,-450]]);
-  const aim=track([[-1,0,.4,2],[0,0,.4,2],[.4,0,0,-24],[1,0,1.6,-42],[1.5,2,0,-78],[2,3,-.4,-84],[2.5,-3,1,-119],[3,-8,1.2,-125],[3.5,0,2,-166],[4,0,1,-168],[4.25,0,1,-182],[4.5,0,0,-214],[4.65,0,0,-216],[5,0,0,-260],[5.35,0,0,-304],[5.55,0,0,-322],[5.78,0,.2,-327],[6,0,.2,-327],[6.35,0,1,-349],[6.65,0,1.4,-372],[7,0,1.4,-374],[7.5,0,1,-412],[8,0,0,-416],[8.4,0,0,-430],[8.7,0,0,-450],[9,3,1.5,-478]]);
+  const path=track([[-1,0,.6,13],[0,0,.2,8.5],[.25,0,0,-4],[.75,0,0,-28],[1,0,0,-42],[1.4,2,0,-60],[1.75,3,-1,-74],[2,3,-1,-84],[2.4,0,0,-103],[2.8,-3,1,-118],[3,-3.2,1.4,-125],[3.4,-1,2.4,-145],[4,0,3,-168],[4.45,0,1.2,-190],[4.65,0,0,-203],[5.35,0,0,-290],[5.6,0,0,-305],[6,0,.2,-331],[6.4,0,1.5,-346],[7,0,3.4,-372],[7.5,0,2,-394],[8,0,-3.2,-417],[8.5,1,1,-446],[9,0,5.4,-472],[9.5,0,3.4,-496],[10,0,2.4,-520],[10.5,0,2,-544],[11,0,0,-560],[11.5,0,0,-578],[12,1,-2.5,-616],[13,-2,-6.5,-643]]);
+  const eye=track([[-1,-7,2.2,24],[0,-6.5,2.2,22],[.4,-11.5,4.5,2],[1,-13,5.5,-23],[1.5,-13.5,6,-54],[2,-9,3.2,-67],[2.5,1,8,-98],[3,9,4.5,-106],[3.5,10.5,8,-141],[4,9.5,10,-146],[4.25,7,10.5,-166],[4.5,2.4,4,-188],[4.65,1.3,1.1,-196],[5,-1.2,1,-240],[5.35,-1.3,1.1,-281],[5.55,-4,3,-298],[5.78,-13,4.5,-318],[6,-7,2.4,-349],[6.35,-14,4.5,-347],[6.65,-7,5,-347],[7,0,5.2,-349],[7.5,4,7.6,-384],[8,8.5,3.2,-399],[8.5,9.5,6.5,-431],[9,-7.5,4.2,-449],[9.5,-9,8.5,-480],[10,6.5,7.6,-504],[10.5,3,6.4,-528],[11,0,1.8,-538],[11.4,0,.6,-554],[11.7,0,0,-574],[12,0,.5,-600],[13,2,-4.4,-621]]);
+  const aim=track([[-1,0,.4,2],[0,0,.4,2],[.4,0,0,-24],[1,0,1.6,-42],[1.5,2,0,-78],[2,3,-.4,-84],[2.5,-3,1,-119],[3,-8,1.2,-125],[3.5,0,2,-166],[4,0,1,-168],[4.25,0,1,-182],[4.5,0,0,-214],[4.65,0,0,-216],[5,0,0,-260],[5.35,0,0,-304],[5.55,0,0,-322],[5.78,0,.2,-327],[6,0,.2,-327],[6.35,0,1,-349],[6.65,0,1.4,-372],[7,0,1.4,-374],[7.5,0,.6,-408],[8,0,.2,-420],[8.5,0,.2,-452],[9,0,.4,-470],[9.5,0,-.5,-506],[10,0,-2.2,-520],[10.5,0,0,-556],[11,0,0,-566],[11.4,0,0,-580],[11.7,0,0,-600],[12,3,1.5,-628],[13,-1,-5.6,-645]]);
   /* which side of the frame the subject sits on: 1 right, -1 left */
-  const shift=track([[-1,1,0,0],[0,1,0,0],[.5,0,0,0],[1,-1,0,0],[1.5,0,0,0],[2,1,0,0],[2.5,0,0,0],[3,-1,0,0],[3.5,0,0,0],[4,1,0,0],[4.6,.7,0,0],[5.35,.7,0,0],[5.7,0,0,0],[6,-1,0,0],[6.5,0,0,0],[7,0,0,0],[9,.6,0,0]]);
+  const shift=track([[-1,1,0,0],[0,1,0,0],[.5,0,0,0],[1,-1,0,0],[1.5,0,0,0],[2,1,0,0],[2.5,0,0,0],[3,-1,0,0],[3.5,0,0,0],[4,1,0,0],[4.6,.7,0,0],[5.35,.7,0,0],[5.7,0,0,0],[6,-1,0,0],[6.5,0,0,0],[7,0,0,0],[7.5,0,0,0],[8,-1.45,0,0],[8.5,0,0,0],[9,1,0,0],[9.5,0,0,0],[10,-1,0,0],[10.5,0,0,0],[11,0,0,0],[12,.6,0,0],[13,-.8,0,0]]);
 
   /* light by stop: horizon, upper haze, exposure */
-  const MOOD=[[0,'#f0a468','#c9572b'],[1,'#e8955a','#b84c28'],[2,'#e0813f','#a53d20'],[3,'#eba069','#b9532d'],[4,'#d56c3c','#8c2f1d'],[4.7,'#8e3322','#4a1713'],[5.3,'#8e3322','#4a1713'],[6,'#f6b378','#d2622f'],[7,'#eda066','#c05229'],[8.3,'#dc7e47','#a23f22'],[8.75,'#0d5a80','#0a3f63'],[9,'#0a4a70','#1d86a8']].map(([t,a,b])=>[t,new T.Color(a),new T.Color(b)]);
+  const MOOD=[[0,'#f0a468','#c9572b'],[1,'#e8955a','#b84c28'],[2,'#e0813f','#a53d20'],[3,'#eba069','#b9532d'],[4,'#d56c3c','#8c2f1d'],[4.7,'#8e3322','#4a1713'],[5.3,'#8e3322','#4a1713'],[6,'#f6b378','#d2622f'],[7,'#eda066','#c05229'],[8,'#e2875a','#9c3f3a'],[9,'#c26a5c','#5e2b45'],[10,'#8d5468','#33203f'],[11.3,'#7a4a58','#2c1c38'],[11.75,'#0d5a80','#0a3f63'],[12,'#0a4a70','#1d86a8'],[13,'#042c49','#0c5679']].map(([t,a,b])=>[t,new T.Color(a),new T.Color(b)]);
   const horizon=new T.Color(),upper=new T.Color();
   const mood=t=>{let i=0;while(i<MOOD.length-2&&t>MOOD[i+1][0])i++;const a=MOOD[i],b=MOOD[i+1],u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));horizon.lerpColors(a[1],b[1],u);upper.lerpColors(a[2],b[2],u)};
   mood(0);
@@ -627,13 +694,13 @@ function makeWorld(canvas,calmMotion){
 
   /* floor, skyline, gantries */
   {
-    const f=keep(group(0,-9,-205));add(f,new T.PlaneGeometry(500,560),metal('#5a2a1a',.75,.35),0,0,0,{r:[-Math.PI/2,0,0]}).castShadow=false;
-    const spots=[];for(let i=0;i<230;i++){const s=rnd()<.5?-1:1,d=24+rnd()*rnd()*95,z=40-rnd()*470;if(s<0&&z>-75&&d<150)continue;spots.push([s*d,z,3+rnd()*7,10+rnd()*34*(.5+d/120),rnd()])}
+    const f=keep(group(0,-9,-205));add(f,new T.PlaneGeometry(500,760),metal('#5a2a1a',.75,.35),0,0,-100,{r:[-Math.PI/2,0,0]}).castShadow=false;
+    const spots=[];for(let i=0;i<300;i++){const s=rnd()<.5?-1:1,d=24+rnd()*rnd()*95,z=40-rnd()*615;if(s<0&&z>-75&&d<150)continue;spots.push([s*d,z,3+rnd()*7,10+rnd()*34*(.5+d/120),rnd()])}
     f.add(many(box(1,1,1),dark,spots.filter(s=>s[4]<.55).map(s=>o=>{o.position.set(s[0],s[3]/2,s[1]+205);o.scale.set(s[2],s[3],s[2]*1.2)}),false));
     f.add(many(cyl(.5,.5,1,20),dark,spots.filter(s=>s[4]>=.55).map(s=>o=>{o.position.set(s[0],s[3]/2,s[1]+205);o.scale.set(s[2]*1.2,s[3],s[2]*1.2)}),false));
     f.add(many(ring(.5,.035,28),steel,spots.filter(s=>s[4]>=.55).flatMap(s=>[.3,.62,.9].map(k=>o=>{o.position.set(s[0],s[3]*k,s[1]+205);o.rotation.x=Math.PI/2;o.scale.set(s[2]*1.24,s[2]*1.24,8)})),false));
-    f.add(many(box(.12,.5,.05),new T.MeshBasicMaterial({color:'#ffd9a0'}),[...Array(260)].map(()=>{const s=spots[Math.floor(rnd()*spots.length)];return o=>o.position.set(s[0]-Math.sign(s[0])*s[2]*.52+0,s[3]*(.2+rnd()*.7),s[1]+205+(rnd()-.5)*s[2])}),false));
-    const zs=[-29,-57,-66,-103,-112,-191];
+    f.add(many(box(.12,.5,.05),new T.MeshBasicMaterial({color:'#ffd9a0'}),[...Array(420)].map(()=>{const s=spots[Math.floor(rnd()*spots.length)];return o=>o.position.set(s[0]-Math.sign(s[0])*s[2]*.52+0,s[3]*(.2+rnd()*.7),s[1]+205+(rnd()-.5)*s[2])}),false));
+    const zs=[-29,-57,-66,-103,-112,-191,-445,-496];
     f.add(many(box(.5,19,.7),steel,zs.flatMap(z=>[-1,1].map(s=>o=>o.position.set(s*12,9.5,z+205)))));
     f.add(many(box(25,.7,.9),steel,zs.map(z=>o=>o.position.set(0,18.6,z+205))));
     f.add(many(cyl(.09,.09,9.6,8),brass,zs.map(z=>o=>{path(tAt(z),P);o.position.set(P.x,18.6-(18.6-P.y-9)/2,z+205);o.scale.y=(18.6-P.y-9)/9.6})));
@@ -756,10 +823,48 @@ function makeWorld(canvas,calmMotion){
     });
   }
 
-  /* 8: the hatch */
+  /* 8: a chain of commits, each locked to the one before */
+  const blocks=[];
+  {
+    const g=keep(group(0,0,-420));add(g,box(25,1,6),dark,0,-6.4);add(g,box(24,.24,5.4),bronze,0,-5.8);add(g,box(25,.7,.9),steel,0,7.6);for(const x of [-12,12])add(g,box(.6,14,.8),steel,x,.6);
+    const edge=[];for(const a of [-1,1])for(const b of [-1,1]){edge.push(o=>{o.position.set(a*1.35,b*1.35,0);o.scale.set(1,1,12.5)},o=>{o.position.set(a*1.35,0,b*1.35);o.scale.set(1,12.5,1)},o=>{o.position.set(0,a*1.35,b*1.35);o.scale.set(12.5,1,1)})}
+    [-7.8,-2.6,2.6,7.8].forEach((x,i)=>{
+      const n=new T.Group();n.position.set(x,.3+(i%2?.55:-.35),0);g.add(n);const m=lit();add(n,box(2.3,2.3,2.3),steel);for(const z of [-1,1])add(n,box(1.5,1.5,.12),m,0,0,z*1.2,{flat:1});for(const s of [-1,1])add(n,box(.12,1.5,1.5),m,s*1.2,0,0,{flat:1});
+      n.add(many(box(.22,.22,.22),bronze,edge));add(n,cyl(.07,.07,7,8),brass,0,4.6);add(n,ring(.34,.09,28),brass,0,1.65);
+      if(i<3)for(const k of [0,1,2])add(g,ring(.52,.13,30),k%2?bronze:brass,x+1.75+k*.85,.3,0,{r:[k%2?Math.PI/2:0,0,0],s:[1.15,1,1]});
+      const h=glow('#5f86ff',5,.5,n);h.position.z=1.6;blocks.push({n,m,h});
+    });
+  }
+
+  /* 9: four tanks joined by pipes; the level is how many lines are left */
+  const tanks=[],drops=[];
+  {
+    const g=keep(group(0,0,-470));add(g,box(23,1,7),dark,0,-6.6);add(g,box(22,.24,6.4),bronze,0,-6);
+    [-7.5,-2.5,2.5,7.5].forEach((x,i)=>{
+      const n=new T.Group();n.position.set(x,0,0);g.add(n);add(n,cyl(1.75,2.1,1.6),steel,0,-5);add(n,cyl(1.7,1.7,.4),brass,0,-4);add(n,cyl(1.45,1.45,6.8,40,true),glass,0,-.5);add(n,cyl(1.7,1.7,.4),brass,0,3);add(n,new T.SphereGeometry(1.5,36,18,0,TAU,0,Math.PI/2),bronze,0,3.1);add(n,cyl(.24,.24,1.2,16),steel,0,4.8);
+      for(const y of [-2.2,-.5,1.2])add(n,ring(1.5,.07,48),steel,0,y,0,{r:[Math.PI/2,0,0]});const m=lit(),level=add(n,cyl(1.2,1.2,1,36),m,0,0,0,{flat:1});
+      const w=new T.Group();w.position.set(0,-2.6,1.9);n.add(w);add(w,ring(.72,.09,40),brass);for(let k=0;k<4;k++)add(w,box(.08,1.35,.08),brass,0,0,0,{r:[0,0,k*Math.PI/4]});add(n,cyl(.12,.12,.7,12),steel,0,-2.6,1.6,{r:[Math.PI/2,0,0]});
+      if(i<3){add(g,cyl(.34,.34,2.2,18),glass,x+2.5,-3,0,{r:[0,0,Math.PI/2]});for(const s of [-1,1])add(g,ring(.4,.09,28),brass,x+2.5+s*.95,-3,0,{r:[0,Math.PI/2,0]})}
+      tanks.push({level,w,m,k:.5});
+    });
+    for(const x of [-10.2,10.2]){add(g,cyl(.34,.34,2.6,18),bronze,x,-3,0,{r:[0,0,Math.PI/2]})}
+    for(let i=0;i<12;i++){const d=glow('#5b82ff',1.1,.95,g);d.position.set(0,-3,.1);drops.push(d)}
+  }
+
+  /* 10: the scanner bed, a page that straightens itself, and the light bar */
+  let paper,barre;const marksAt=[];
+  {
+    const g=keep(group(0,-1,-520));add(g,box(16,1.2,12),dark,0,-3.6);add(g,box(14.4,.4,10.4),bronze,0,-2.9);add(g,box(13.4,.1,9.4),metal('#14100f',.25,.6),0,-2.68);for(const x of [-6.6,6.6])for(const z of [-4.6,4.6])add(g,cyl(.7,.9,5,24),steel,x,-6.4,z);
+    paper=new T.Group();paper.position.y=-2.58;g.add(paper);add(paper,box(5.6,.06,7.9),enamel);const ink=metal('#2b2530',.8,.1);[4.1,3.2,4.4,3.8,4.2,2.6,4.3,3.6,4,1.9].forEach((w,k)=>add(paper,box(w,.03,.16),k===0?lit():ink,-2.2+w/2,.045,-2.9+k*.62,{flat:1}));
+    for(const a of [-1,1])for(const b of [-1,1]){const q=glow('#7f9dff',1.7,0,paper);q.position.set(a*2.8,.2,b*3.95);marksAt.push(q)}
+    barre=new T.Group();g.add(barre);add(barre,box(14.6,.5,.7),steel,0,-1.75);add(barre,box(13,.12,.3),lit(),0,-2.05,0,{flat:1});for(const s of [-1,1])add(barre,box(.7,1.3,1.1),brass,s*7.3,-2.1);const h=glow('#5f86ff',7,.55,barre);h.position.y=-2;h.scale.set(15,3.4,1);
+    for(const s of [-1,1])add(g,cyl(.12,.12,10.6,12),brass,s*7.3,-2.5,0,{r:[Math.PI/2,0,0]});
+  }
+
+  /* 11: the hatch */
   const hatch={open:0,want:0};
   {
-    const g=keep(group(0,0,-416)),s=new T.Shape();s.moveTo(-60,-12);s.lineTo(60,-12);s.lineTo(60,50);s.lineTo(-60,50);s.closePath();const h=new T.Path();h.absarc(0,0,4.6,0,TAU,true);s.holes.push(h);
+    const g=keep(group(0,0,-566)),s=new T.Shape();s.moveTo(-60,-12);s.lineTo(60,-12);s.lineTo(60,50);s.lineTo(-60,50);s.closePath();const h=new T.Path();h.absarc(0,0,4.6,0,TAU,true);s.holes.push(h);
     add(g,new T.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:false,curveSegments:80}),metal('#4a2a20',.6,.7),0,0,-1.6);
     add(g,ring(4.75,.42,110),bronze,0,0,.1);add(g,ring(5.7,.12,110),brass,0,0,.1);
     g.add(many(cyl(.24,.24,.5,6),brass,[...Array(24)].map((_,i)=>o=>{const a=i/24*TAU;o.position.set(Math.cos(a)*5.25,Math.sin(a)*5.25,.2);o.rotation.x=Math.PI/2})));
@@ -771,8 +876,8 @@ function makeWorld(canvas,calmMotion){
     d.add(many(box(1.1,.42,.42),steel,[...Array(8)].map((_,i)=>o=>{const a=i/8*TAU+.2;o.position.set(Math.cos(a)*3.9,Math.sin(a)*3.9,.62);o.rotation.z=a})));
   }
 
-  /* 9: the ocean behind it */
-  const ocean=new T.Group();ocean.visible=false;scene.add(ocean);let whale,fluke,jaw;const rays=[];
+  /* 12: the ocean behind it */
+  const ocean=new T.Group();ocean.visible=false;ocean.position.z=-150;scene.add(ocean);let whale,fluke,jaw;const rays=[];
   {
     const skin=new T.MeshStandardMaterial({color:'#1f5876',roughness:.55,metalness:.1}),belly=new T.MeshStandardMaterial({color:'#a9cbd2',roughness:.7});
     whale=new T.Group();whale.scale.setScalar(1.35);ocean.add(whale);
@@ -796,6 +901,9 @@ function makeWorld(canvas,calmMotion){
     ocean.add(many(cyl(.02,.16,9,6),new T.MeshStandardMaterial({color:'#1c7a78',roughness:.8}),[...Array(60)].map(()=>o=>{o.position.set((rnd()-.5)*70,-7+rnd()*2,-466-rnd()*40);o.rotation.z=(rnd()-.5)*.35;o.scale.y=.5+rnd()}),false));
   }
 
+  /* 13: sonar rings that sweep the sea floor */
+  const pings=[...Array(3)].map(()=>{const m=new T.Mesh(new T.TorusGeometry(1,.012,8,120),new T.MeshBasicMaterial({color:'#6fe9ff',transparent:true,opacity:0,fog:false,depthWrite:false,blending:T.AdditiveBlending}));m.rotation.x=Math.PI/2;m.visible=false;scene.add(m);return m});
+
   /* dust, later plankton */
   const DN=phone?260:620,dust=new T.BufferGeometry(),dp=new Float32Array(DN*3);for(let i=0;i<DN*3;i++)dp[i]=(rnd()-.5)*60;dust.setAttribute('position',new T.BufferAttribute(dp,3));
   const motes=new T.Points(dust,new T.PointsMaterial({map:glowTex,size:.2,color:'#ffe6c2',transparent:true,opacity:.65,depthWrite:false,fog:false}));motes.frustumCulled=false;scene.add(motes);
@@ -807,7 +915,7 @@ function makeWorld(canvas,calmMotion){
   const waves=[...Array(4)].map(()=>{const m=new T.Mesh(new T.TorusGeometry(1,.022,8,90),new T.MeshBasicMaterial({color:'#2b5bff',transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(m);return m});
 
   /* state from the demos */
-  const W={t:0,goal:0,flare:0,balancer:null,raft:null,redis:null,room:0,onHatch:null};
+  const W={t:0,goal:0,flare:0,balancer:null,raft:null,redis:null,room:0,onHatch:null,changed:-1,levels:[1,.6,.3,.1],flow:0,scan:0,ping:0};
   let w=0,h=0,ratio=Math.min(devicePixelRatio||1,phone?1.4:1.75),slow=0;
   W.size=()=>{w=innerWidth;h=innerHeight;gl.setPixelRatio(ratio);gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?60:w/h<1.15?52:42;cam.updateProjectionMatrix()};
   W.openHatch=()=>{hatch.want=1;ocean.visible=true};
@@ -819,10 +927,10 @@ function makeWorld(canvas,calmMotion){
   W.frame=(time,dt)=>{
     W.t=calmMotion?W.goal:ease(W.t,W.goal,7,dt);if(Math.abs(W.t-W.goal)<1e-4)W.t=W.goal;
     const t=W.t,still=calmMotion?0:1,s=time*still;
-    mood(t);scene.fog.color.copy(horizon);const sea=Math.min(1,Math.max(0,(t-8.45)/.35));
+    mood(t);scene.fog.color.copy(horizon);const sea=Math.min(1,Math.max(0,(t-11.45)/.35));
     scene.fog.density=t>4.4&&t<5.5?.02:.0125+sea*.012;sky.material.uniforms.sun.value=(1-sea)*(t>4.45&&t<5.45?.25:1);
     hemi.color.set(sea>.5?'#7fd0ee':'#ffd0a0');hemi.groundColor.set(sea>.5?'#06253a':'#5b2414');hemi.intensity=.9+sea*1.4;sun.color.set(sea>.5?'#9fe6ff':'#ffd2a0');sun.intensity=t>4.5&&t<5.45?1.5:3.2;
-    for(const e of works)e.visible=t<8.62;ocean.visible=hatch.want>0&&t>7.4;
+    for(const e of works)e.visible=t<11.62;ocean.visible=hatch.want>0&&t>10.4;
 
     /* camera */
     eye(t,cam.position);aim(t,Q);cam.position.x+=Math.sin(s*.27)*.12;cam.position.y+=Math.sin(s*.34)*.1;cam.lookAt(Q);
@@ -838,7 +946,7 @@ function makeWorld(canvas,calmMotion){
     const beat=1+Math.sin(s*3.1)*.06+W.flare*1.4;
     bead.position.copy(P);halo.position.copy(P);core.position.copy(P);lamp.position.copy(P);halo.scale.setScalar(5.4*beat);core.scale.setScalar(1.9*beat);lamp.intensity=260*beat;
     if(t>1.8&&t<2.2){const k=1-Math.min(1,Math.abs(t-2)/.2);bead.scale.set(1+k*1.4*squash,1-k*.7*squash,1+k*1.4*squash)}else bead.scale.setScalar(1);
-    tail.forEach((e,i)=>{path(t-(i+1)*.0055-(t<.12?0:.004),e.position);if(t<.12){e.position.copy(P);e.position.z+=(i+1)*.34;e.position.y+=Math.sin(s*2.2-i*.35)*.02*i}e.visible=t<8.95});
+    tail.forEach((e,i)=>{path(t-(i+1)*.0055-(t<.12?0:.004),e.position);if(t<.12){e.position.copy(P);e.position.z+=(i+1)*.34;e.position.y+=Math.sin(s*2.2-i*.35)*.02*i}e.visible=t<12.95});
     waves.forEach((e,i)=>{const on=t<.25||(t>5.72&&t<6.45);e.visible=on;if(!on)return;const u=(s*.32+i/4)%1,out=t>1;path(t,P);e.position.set(0,0,out?-326-u*17:13-u*13);const r=out?1+u*6.4:6-u*5;e.scale.setScalar(r);e.material.opacity=(out?1-u:u)*.7});
 
     /* horns */
@@ -875,6 +983,19 @@ function makeWorld(canvas,calmMotion){
 
     /* rooms */
     if(near(6.1,8))rooms.forEach((r,i)=>{const on=i===W.room;r.turn.rotation.y=on?Math.sin(s*.6)*.6:ease(r.turn.rotation.y%TAU,0,2,dt);r.h.material.opacity=ease(r.h.material.opacity,on?.6:0,5,dt);r.r.position.y=ease(r.r.position.y,on?-1.2:-1.9,5,dt)});
+
+    /* chain */
+    if(near(7.1,8.9))blocks.forEach((b,i)=>{const bad=W.changed>=0&&i>=W.changed;b.m.emissive.set(bad?'#ff4a1c':'#1746ff');b.m.emissiveIntensity=bad?2.6+Math.sin(s*7-i)*.9:2.1+Math.sin(s*1.6-i*.8)*.5;b.h.material.color.set(bad?'#ff7a4a':'#5f86ff');b.n.rotation.y=ease(b.n.rotation.y,bad?.28*Math.sin(s*1.3+i):0,3,dt);});
+
+    /* pipes */
+    if(near(8.1,9.9)){W.flow=Math.max(0,W.flow-dt*.35);tanks.forEach((k,i)=>{const L=W.levels[i]??0;k.k=ease(k.k,Math.max(.012,L),2.4,dt);const h=6.4*k.k;k.level.scale.y=h;k.level.position.y=-3.8+h/2;k.w.rotation.z-=dt*still*(.25+W.flow*5);k.m.emissiveIntensity=1.9+W.flow*1.2+Math.sin(s*2-i)*.25});
+      drops.forEach((d,i)=>{const u=(s*(.1+W.flow*.12)+i/12)%1;d.position.x=-11+u*22;d.material.opacity=.9*Math.min(1,u*8,(1-u)*8)})}
+
+    /* scanner */
+    if(near(9.1,10.9)){if(W.scan>0)W.scan=Math.min(1,W.scan+dt/2.4);const auto=(s*.16)%1,u=W.scan>0&&W.scan<1?W.scan:auto,go=u<.6?u/.6:1,e=go*go*(3-2*go);barre.position.z=-4.4+(u<.6?e:1-(u-.6)/.4)*8.8;paper.rotation.y=ease(paper.rotation.y,.5*(1-Math.min(1,Math.max(0,(e-.25)*1.6)))*(u<.92?1:0)+(u>=.92?.5*(u-.92)/.08:0),5,dt);marksAt.forEach(q=>q.material.opacity=ease(q.material.opacity,u>.4&&u<.94?.95:0,5,dt))}
+
+    /* sonar */
+    pings.forEach((e,i)=>{const on=t>12.35&&ocean.visible;e.visible=on;if(!on)return;const u=(s*.22+i/3)%1;path(t,P);e.position.set(P.x,P.y-1.2,P.z);e.scale.setScalar(1+u*26);e.material.opacity=(1-u)*.8*Math.min(1,(t-12.35)*3)});
 
     /* hatch */
     hatch.open=ease(hatch.open,hatch.want,1.5,calmMotion?9:dt);hatch.wheel.rotation.z=s*.05+Math.min(1,hatch.open*2.4)*5;hatch.hinge.rotation.y=Math.max(0,hatch.open-.3)/.7*2.05;hatch.eye.emissiveIntensity=1.1+Math.sin(s*1.4)*.5;
@@ -1033,18 +1154,144 @@ const answer=()=>{const a=$('#answer'),q=el('q','',`“${message}”`);a.textCon
   S.forEach(([n,s])=>{const b=el('button','',n);b.onclick=()=>{code.value=s;scan()};$('#samples').append(b)});code.oninput=scan;code.value=S[0][1];scan();
 }
 
-/* project list */
+/* mini-git: change one commit and watch every later name change */
 {
-  const all=[['ServeLLM','serveLLM','A language model engine in PyTorch: continuous batching, paged memory, CUDA graphs, and an API that matches OpenAI\'s'],['RepoPilot','repopilot','An AI engineer for Python repositories: search, fixes and security scans'],['RaftKV','raftkv','A database that keeps working when servers crash, tested by randomly breaking its network'],['LiveDocs','livedocs','A shared text editor with its own merge algorithm and WebSocket server'],['SmartSignal','smartsignal','Traffic lights trained with Deep Q-learning, written in numpy'],['TinyHTTP','tinyhttp','A web server on raw sockets, plus a load balancer'],['MiniRedis','Miniredis','A Redis-compatible memory store with 95 commands'],['Compressor','compressor','The format inside gzip, from scratch. Its files open in 7-Zip'],['Chess engine','chess-engine','Alpha-beta search and a browser board to play on'],['mini-git','mini-git','Git\'s core in Python. Real Git reads its repositories'],['MyShell','myshell','A Unix shell on fork, exec and pipe, with job control'],['Abyssal System','Self_Descipline_system','A 3D desktop game that turns a to-do list into quests'],['Alcom desktop mate','alcom-desktop-mate','A companion who lives on the desktop and talks'],['Melvi','melvi-streaming-mate','A prehistoric whale who co-hosts streams'],['Claude usage meter','claude-usage-meter','A desktop widget for usage limits and reset times'],['Quick Launcher','quick-launcher','One click to open a whole setup']];
-  for(const [n,r,d] of all){const a=el('a');a.href='https://github.com/Webdevc1/'+r;a.append(el('b','',n),el('span','',d));$('#list').append(a)}
+  const base=()=>[{text:message+'\n',note:'Write the message'},{text:message+'\nIt got an answer.\n',note:'Add the answer'},{text:message+'\nIt got an answer.\nThe end.\n',note:'Finish the story'},{text:message+'\nIt got an answer.\nThe end.\nP.S. Bye!\n',note:'One more line'}];
+  let changed=-1;const list=$('#chain'),short=id=>id.slice(0,7);
+  var paintChain=()=>{
+    const old=Git.history(base()),now=base();if(changed>=0)now[changed]={...now[changed],text:now[changed].text+'(edited later)\n'};const H=Git.history(now);list.textContent='';
+    H.forEach((c,i)=>{const li=el('li',changed>=0&&i>=changed?'new':''),b=el('button','','Change it');b.setAttribute('aria-label',`Change commit ${i+1}, ${c.note}`);b.onclick=()=>{changed=i;paintChain()};li.append(el('code','',short(c.id)),el('span','',c.note),b);li.title=c.id===old[i].id?c.id:`${c.id}, was ${old[i].id}`;list.append(li)});
+    const n=changed<0?0:4-changed;$('#chainnote').textContent=!n?'Four commits. Edit any one of them and look at the names.':n===1?`You changed commit 4, so its name changed. Nothing came after it, so the rest still match.`:`You changed commit ${changed+1}. ${n===4?'All four names':n+' names'} are different now, so anyone with a copy can tell.`;
+    $('#unchange').disabled=!n;if(world)world.changed=changed;
+    const q=message.replace(/'/g,`'\\''`);$('#gitcmd').textContent=`echo '${q}' | git hash-object --stdin`;$('#gitid').textContent=short(Git.blob(message+'\n'));
+  };
+  $('#unchange').onclick=()=>{changed=-1;paintChain()};
+}
+
+/* MyShell */
+{
+  const IP=['10.0.0.4','10.0.0.7','10.0.0.7','10.0.0.9','10.0.0.12'],URL_=['/raft','/chess','/serve','/raft','/missing','/old-page'],CODE=[200,200,404,200,500,200,404];
+  const files={'access.log':Array.from({length:42},(_,i)=>`${IP[i%5]} GET ${URL_[i*7%6]} ${CODE[i*3%7]}`),'message.txt':[message],'numbers.txt':['10','9','2','33','2','7']},sh=Shell(files);
+  const TRY=[['Broken links','cat access.log | grep 404 | cut -d " " -f 3 | sort | uniq -c'],['Busiest visitors','cut -d " " -f 1 access.log | sort | uniq -c | sort -rn'],['Your message','cat message.txt | rev']];
+  const go=line=>{files['message.txt']=[message];const o=sh(line),max=Math.max(1,...o.stages.map(x=>x.lines)),box=$('#stages');box.textContent='';o.stages.slice(-6).forEach(x=>{const d=el('div');d.style.setProperty('--k',x.lines/max);d.append(el('span','',x.cmd),el('span','',x.lines+(x.lines===1?' line':' lines')));box.append(d)});
+    $('#shout').textContent=o.error?'myshell: '+o.error:o.out.join('\n')||'(no output)';$('#shout').scrollTop=0;if(world){world.levels=[0,1,2,3].map(i=>{const x=o.stages[Math.min(i,o.stages.length-1)];return x?x.lines/max:0});world.flow=1}};
+  TRY.forEach(([n,c])=>{const b=el('button','',n);b.onclick=()=>{$('#shcmd').value=c;go(c)};$('#shtry').append(b)});$('#shform').onsubmit=e=>{e.preventDefault();if($('#shcmd').value.trim())go($('#shcmd').value.trim())};
+  var firstShell=()=>{$('#shcmd').value=TRY[0][1];go(TRY[0][1])};
+}
+
+/* Flatbed: photograph the message, then find it again */
+{
+  const shot=$('#shot'),flat=$('#flatout'),note=$('#flatnote');let seed=3,busy=false;
+  const page=()=>{const c=document.createElement('canvas');c.width=420;c.height=594;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#faf6ec';x.fillRect(0,0,420,594);x.fillStyle='#1c2350';x.font='800 34px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif';let y=70,line='';const put=t=>{x.fillText(t,38,y);y+=36};for(const w of message.split(/\s+/)){if(x.measureText(line+' '+w).width>340&&line){put(line);line=w}else line=line?line+' '+w:w;while(x.measureText(line).width>344)line=line.slice(0,-1)}put(line);x.fillStyle='#3b3a40';let n=5;for(y+=8;y<540;y+=21){n=n*48271%2147483647;if(n%6)for(let a=38;a<200+n%180;){const b=14+(a*n)%37;x.fillRect(a,y,b,5);a+=b+8}}return x.getImageData(0,0,420,594)};
+  const im=d=>({w:d.width,h:d.height,d:d.data});
+  const show=(photo,truth)=>{
+    const t=performance.now(),f=Flat.detect(photo),ms=Math.max(1,Math.round(performance.now()-t));shot.width=photo.w;shot.height=photo.h;const x=shot.getContext('2d');x.putImageData(new ImageData(photo.d,photo.w,photo.h),0,0);
+    if(!f.q){note.textContent='No page found in that one. All four corners need to be in the picture.';flat.getContext('2d').clearRect(0,0,flat.width,flat.height);return}
+    const u=photo.w/480;x.strokeStyle='#2450ff';x.lineWidth=4*u;x.lineJoin='round';x.beginPath();f.q.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.stroke();x.fillStyle='#fff';for(const p of f.q){x.beginPath();x.arc(p[0],p[1],7*u,0,7);x.fill();x.stroke()}
+    const r=Flat.snapRatio(Flat.trueRatio(f.q,photo.w,photo.h)).r,W=r<1?Math.round(600*r):600,H=r<1?600:Math.round(600/r),o=Flat.clean(Flat.flatten(photo,Flat.inset(f.q),W,H),'colour');flat.width=W;flat.height=H;flat.getContext('2d').putImageData(new ImageData(o.d,W,H),0,0);
+    let far='';if(truth){const w=Flat.order(truth);far=` Its worst corner is ${Math.max(...w.map((p,i)=>Math.hypot(p[0]-f.q[i][0],p[1]-f.q[i][1]))).toFixed(1)} pixels from the true one.`}note.textContent=`Found the page in ${ms} milliseconds.${far}`;if(world)world.scan=.001;
+  };
+  var takeShot=()=>{if(busy)return;busy=true;note.textContent='Taking a photo of your message.';setTimeout(()=>{try{const p=Flat.practice(im(page()),seed++);show(p.im,p.q)}catch(e){console.warn(e);note.textContent='That one went wrong. Try another photo.'}busy=false},30)};
+  $('#reshoot').onclick=()=>takeShot();
+  $('#ownshot').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;note.textContent='Looking at your photo. It stays on your device.';try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1100/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,c.width,c.height);show(im(x.getImageData(0,0,c.width,c.height)))}catch{note.textContent='That file could not be opened. Try a JPG or PNG.'}};
+}
+/* the first run of each waits until you get there */
+var renew=()=>{};{let a=true,b=true;renew=()=>{a=b=true};for(const id of ['#myshell','#flatbed'])whileSeen($(id),()=>{});jobs.push({node:$('#myshell'),run:()=>{if(a){a=false;firstShell()}}},{node:$('#flatbed'),run:()=>{if(b){b=false;takeShot()}}})}
+
+/* Breach: a tiny sonar hunt */
+{
+  const cv=$('#sonar'),x=cv.getContext('2d'),note=$('#sonarnote');let me,prey,small,rings,echo,heard,over,clock;
+  const start=()=>{const a=Math.random()*6.28;me={x:50,y:37};prey={x:50+Math.cos(a)*34,y:37+Math.sin(a)*24,vx:0,vy:0};small=[...Array(7)].map(()=>({x:8+Math.random()*84,y:8+Math.random()*58}));rings=[{x:50,y:37,r:0}];echo=[];heard=0;over='';clock=0;note.textContent='That was a free ping. Tap the big echo, or tap the water to ping again.'};
+  const ping=(px,py)=>{
+    if(over)return start();
+    const e=echo.find(e=>e.big&&e.a>.12&&Math.hypot(e.x-px,e.y-py)<8);
+    if(e){if(Math.hypot(prey.x-px,prey.y-py)<10){over='won';echo=[{x:prey.x,y:prey.y,a:1.5,big:1}];note.textContent=`Hooked it after ${heard} ping${heard===1?'':'s'}. Tap to dive again.`}else{note.textContent='It has already moved on. Ping again.';e.a=0}return}
+    heard++;rings.push({x:px,y:py,r:0});const d=Math.hypot(prey.x-px,prey.y-py)||1;prey.vx+=(prey.x-px)/d*7;prey.vy+=(prey.y-py)/d*7;if(heard>=9){over='lost';note.textContent='Nine pings. The Blind Hunter heard you. Tap to dive again.'}else note.textContent=`Ping ${heard} of 8. Tap the big echo before it fades.`;
+  };
+  const step=dt=>{clock+=dt;prey.vx+=(Math.random()-.5)*14*dt;prey.vy+=(Math.random()-.5)*14*dt;prey.vx*=1-.9*dt;prey.vy*=1-.9*dt;if(!over){prey.x+=prey.vx*dt;prey.y+=prey.vy*dt}if(prey.x<9||prey.x>91)prey.vx*=-1;if(prey.y<9||prey.y>66)prey.vy*=-1;prey.x=Math.min(91,Math.max(9,prey.x));prey.y=Math.min(66,Math.max(9,prey.y));
+    for(const r of rings){const was=r.r;r.r+=46*dt;for(const c of [prey,...small]){const d=Math.hypot(c.x-r.x,c.y-r.y);if(d>was&&d<=r.r)echo.push({x:c.x,y:c.y,a:1,big:c===prey})}}rings=rings.filter(r=>r.r<120);echo.forEach(e=>e.a-=dt*(e.big?.42:.6));echo=echo.filter(e=>e.a>0)};
+  const draw=()=>{const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)),h=Math.round(cv.clientHeight*Math.min(2,devicePixelRatio||1));if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}x.setTransform(w/100,0,0,h/75,0,0);x.fillStyle='#01101c';x.fillRect(0,0,100,75);x.lineWidth=.5;for(const r of rings){x.strokeStyle=`rgba(111,233,255,${Math.max(0,1-r.r/90)})`;x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.stroke()}
+    for(const e of echo){x.fillStyle=e.big?`rgba(150,240,255,${Math.min(1,e.a)})`:`rgba(70,150,175,${e.a*.7})`;x.beginPath();if(e.big){x.ellipse(e.x,e.y,5.4,1.9,0,0,7);x.fill();x.beginPath();x.moveTo(e.x-4.6,e.y);x.lineTo(e.x-8,e.y-2.4);x.lineTo(e.x-7,e.y);x.lineTo(e.x-8,e.y+2.4)}else x.arc(e.x,e.y,.9,0,7);x.fill()}
+    if(over==='lost'){x.strokeStyle=`rgba(255,110,80,${.5+.4*Math.sin(clock*5)})`;x.lineWidth=1.4;x.strokeRect(1,1,98,73)}};
+  cv.onpointerdown=e=>{const b=cv.getBoundingClientRect();ping((e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*75)};cv.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const big=echo.find(e=>e.big&&e.a>.12);big?ping(big.x,big.y):ping(20+Math.random()*60,15+Math.random()*45)};
+  $('#dive').onclick=start;start();whileSeen(cv,dt=>{step(Math.min(.05,dt));draw()});
+}
+
+/* every project: name, repo, what it is, kind, and a page to open if it runs in the browser */
+{
+  const KIND=['Systems','AI','Everyday tools','Practice','Games and characters'];
+  const ALL=`ServeLLM|serveLLM|A language model engine in PyTorch: continuous batching, paged memory, CUDA graphs, tool calls, and APIs that match OpenAI's and Ollama's|1
+RepoPilot|repopilot|An AI engineer for code repositories: search, fixes and security scans|1
+RaftKV|raftkv|A database that keeps working when servers crash, tested by randomly breaking its network|0
+LiveDocs|livedocs|A shared text editor with its own merge algorithm and WebSocket server|0
+SmartSignal|smartsignal|Traffic lights trained with Deep Q-learning, written in numpy|1
+TinyHTTP|tinyhttp|A web server on raw sockets, plus a load balancer|0
+MiniRedis|Miniredis|A Redis-compatible memory store with 95 commands|0
+Compressor|compressor|The format inside gzip, from scratch. Its files open in 7-Zip|0
+Chess engine|chess-engine|Alpha-beta search and a browser board to play on|0
+mini-git|mini-git|Git's core in Python. Real Git reads its repositories|0
+MyShell|myshell|A Unix shell on fork, exec and pipe, with job control|0
+Nightly Breaker|nightly-breaker|Breaks RaftKV on purpose, thousands of times a night, and shows the shortest way it goes wrong|0
+Whiteboard|whiteboard|An endless whiteboard on laptop and phone. Boards merge by themselves after time apart|0
+Quests|quests|Daily quests on every device that still land correctly when ticked with no signal|0
+Undo Button|undo-button|Every change to any project file, as steps to read and take back|0
+Flatbed|flatbed|A phone scanner that finds, flattens and cleans a page, with its vision written from scratch|2|flatbed
+Squeeze|squeeze|Gets a photo, signature or PDF under the size limit a form asks for|2|squeeze
+Hisaab|hisaab|Splits shared bills and settles them with the fewest payments|2|hisaab
+Cue|cue|A teleprompter that waits when you stop talking|2|cue
+Dead Air|dead-air|Finds the silence, clipping and loudness problems in a recording|2|dead-air
+Weigh-In|weigh-in|Checks whether a 3D model is too heavy for a game or stream|2|weigh-in
+Video Transcriber|video-transcriber|Subtitles, transcript, chapters and a summary, without uploading the video|1
+Video Builder|video-builder|A video as a text file. Change one line and only that clip renders again|2
+Page Reader|page-reader|Reads any web page aloud and lights up each sentence|2
+Project Memory|project-memory|One search box over code, notes, git history and video transcripts|2
+Push Button|push-button|One button that commits and pushes every project|2
+Claude usage meter|claude-usage-meter|A desktop widget for usage limits and reset times|2
+Quick Launcher|quick-launcher|One click to open a whole setup|2
+Taskbar icons|taskbar-icons|Icons and shortcuts for the desktop apps|2
+Front Door|front-door|Type what you need and it names the right project|2
+Ruko|ruko|Scam practice for parents, in English and Hindi|2|ruko
+Split Brain|split-brain|Crash servers and cut the network until a hidden Raft bug shows itself|3|split-brain
+Interleave|interleave|You are the operating system: pick the next thread and cause the race|3|interleave
+Full Batch|full-batch|Run a language model server and keep it fast|3|full-batch
+Cold Case|cold-case|Solve cases with SQL|3|cold-case
+Dead Link|dead-link|Find what is broken in a network|3|dead-link
+Leaky|leaky|Find the line that lets a stranger in|3|leaky
+Break It|break-it|Find the input that breaks the code|3|break-it
+Git Rescue|git-rescue|Undo Git mistakes safely|3|git-rescue
+Napkin|napkin|Quick estimates for system design|3|napkin
+Gut Check|gut-check|Train a feel for probability|3|gut-check
+Too Good|too-good|See how a backtest fools you|3|too-good
+Blind Replay|blind-replay|Trade hidden charts with pretend money|3|blind-replay
+Good Eye|good-eye|Train an eye for design, and test thumbnails|3|good-eye
+Dry Run|dry-run|Practise a live stream with a pretend chat|3|dry-run
+Explain Back|explain-back|Ten questions a day about my own projects, marked harshly|3
+Codeforces Practice|codeforces-practice|A desk for solving old contest problems again|3
+Juice|juice|Tune how a jump and a hit feel, then copy the Godot scripts|4|juice
+Breach|breach|A hunting game in the dark, where sound is light|4
+Abyssal System|Self_Descipline_system|A 3D desktop game that turns a to-do list into quests|4
+Alcom desktop mate|alcom-desktop-mate|A companion who lives on the desktop, talks, and takes orders|4
+Melvi|melvi-streaming-mate|A prehistoric whale who co-hosts streams|4
+Terminal Dive|terminal-dive|A cave to swim through while downloads run|4`.split('\n').map(l=>{const[n,repo,d,k,play]=l.split('|');return{n,repo,d,k:+k,play}});
+  let kind=-1;$('#workhead').textContent=`All ${ALL.length} projects, with their code.`;
+  const cards=ALL.map(p=>{const d=el('div'),row=el('p');d.append(el('b','',p.n),el('span','',p.d),row);if(p.play){const a=el('a','','Open it');a.href=`play/${p.play}.html`;a.setAttribute('aria-label','Open '+p.n);row.append(a)}const c=el('a','','Code');c.href='https://github.com/Webdevc1/'+p.repo;c.setAttribute('aria-label',p.n+' code on GitHub');row.append(c);$('#list').append(d);return d});
+  const tabs=['All',...KIND].map((n,i)=>{const b=el('button','',n);b.onclick=()=>{kind=i-1;sift()};$('#kinds').append(b);return b});
+  const sift=()=>{const q=$('#find').value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;ALL.forEach((p,i)=>{const t=`${p.n} ${p.d} ${KIND[p.k]}`.toLowerCase(),on=(kind<0||p.k===kind)&&q.every(w=>t.includes(w));cards[i].hidden=!on;n+=on});tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i-1===kind));$('#none').textContent=n?(n<ALL.length?`Showing ${n} of ${ALL.length}.`:''):'Nothing matches. Try a shorter word.';if(typeof ScrollTrigger!=='undefined')ScrollTrigger.refresh()};
+  $('#find').oninput=sift;var siftProjects=sift;
+}
+
+/* how it got built, from the timelines in each repo */
+{
+  const DAYS=[['11 Dec','Five big ones','ServeLLM, RepoPilot, RaftKV, LiveDocs and SmartSignal go up for the first time.'],['13 Dec','A game out of chores','The Abyssal System starts as a flat app, gets a harsh judge, and ends the day in 3D.'],['19 Dec','Six systems from scratch','MiniRedis, MyShell, mini-git, Compressor, TinyHTTP and the chess engine. In the evening, the first drafts of Alcom and Melvi.'],['20 Dec','The desktop comes alive','Alcom gets a body and a voice and climbs windows. The usage meter and Quick Launcher follow.'],['23 Dec','Downloads get a cave','Terminal Dive and the video transcriber.'],['24 Dec','Tools for every day','Autopilot, Keeper, Night Shift, Undo Button, Project Memory and Explain Back.'],['25 Dec','Ping','The first playable hunt in Breach. Quests, Video Builder and the Nightly Breaker, too.'],['26 Dec','Two screens, one board','Whiteboard runs on the laptop and the phone. The first browser practice games.'],['27 Dec','The browser fills up','Flatbed, Squeeze, Hisaab and most of the ones you can open above.'],['30 Dec','This machine grows','Three new stops, the deep ocean, and everything on GitHub.']];
+  for(const[d,h,t]of DAYS){const li=el('li'),x=el('div');x.append(el('strong','',h+'. '),el('span','',t));li.append(el('b','',d),x);$('#days').append(li)}
 }
 
 /* the 3D world, with a plain background if the browser can't run it */
 var world=null;
 try{world=makeWorld($('#world'),calmMotion);world.balancer=balancer;world.redis=redis;world.raft=raft}catch(e){console.warn('3D is off:',e.message);document.body.classList.add('nogl')}
-openRoom(0);
+openRoom(0);siftProjects();
 
-const setMessage=m=>{message=m;squash.value=[m,m,m].join(' ');squash.oninput();answer()};
+const setMessage=m=>{message=m;paintChain();renew();squash.value=[m,m,m].join(' ');squash.oninput();answer()};
 {const m=store.get('message');if(m){$('#msg').value=m}setMessage(m||message)}
 
 /* scrolling */
@@ -1054,12 +1301,14 @@ if(lenis)lenis.on('scroll',ScrollTrigger.update);
 const glide=(target,secs)=>{if(lenis)lenis.scrollTo(target,{duration:secs||1.6,offset:0,easing:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2});else(typeof target==='number'?scrollTo(0,target):target.scrollIntoView())};
 
 /* each section owns a stretch of the 3D route */
-const ROUTE=[['start',0,.12],['tinyhttp',.9,1.12],['compressor',1.9,2.1],['miniredis',2.92,3.08],['raftkv',3.94,4.1],['servellm',4.6,5.4],['reply',5.92,6.1],['rooms',7,7],['work',7.75,8],['door',8,8],['ocean',8.94,9]];
-let marks=[];
+const ROUTE=[['start',0,.12],['tinyhttp',.9,1.12],['compressor',1.9,2.1],['miniredis',2.92,3.08],['raftkv',3.94,4.1],['servellm',4.6,5.4],['reply',5.92,6.1],['rooms',7,7],['minigit',7.94,8.08],['myshell',8.94,9.08],['flatbed',9.94,10.08],['work',10.7,10.85],['log',10.9,11],['door',11,11],['ocean',11.94,12],['breach',12.9,13]];
+let marks=[];const pinned=$$('.stop:not(#rooms):not(#work):not(#log) .plate');
 const measure=()=>{
   const vh=innerHeight,narrow=innerWidth<860;marks=[];
+  /* a panel taller than the window scrolls until its last line shows, and only then stays put */
+  for(const p of pinned){const n=p.offsetHeight,t=Math.min(Math.max(76,vh*.11),vh-n-18);if(n&&p.pin!==t){p.pin=t;p.style.setProperty('--pin',t+'px')}}
   for(const [id,a,b] of ROUTE){const n=$('#'+id);if(n.hidden)continue;const r=n.getBoundingClientRect(),top=r.top+scrollY,end=top+r.height;
-    let s=top-vh*(narrow?.1:.3),e=end-vh*(narrow?.75:.8);if(id==='start')s=0;if(id==='rooms'){s=top+vh*.05}if(id==='door'){s=top-vh*.62;e=end-vh}if(id==='ocean'){s=top+vh*(narrow?.3:.55);e=end-vh}
+    let s=top-vh*(narrow?.1:.3),e=end-vh*(narrow?.75:.8);if(id==='start')s=0;if(id==='rooms'){s=top+vh*.05}if(id==='door'){s=top-vh*.62;e=end-vh}if(id==='ocean'){s=top+vh*(narrow?.3:.55);e=end-vh*.8}if(id==='breach')e=end-vh
     if(marks.length)s=Math.max(s,marks[marks.length-1][0]+1);marks.push([s,a],[Math.max(e,s+1),b])}
 };
 const routeAt=y=>{let i=0;while(i<marks.length-2&&y>marks[i+1][0])i++;const a=marks[i],b=marks[i+1],u=Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0]||1)));return a[1]+(b[1]-a[1])*u};
@@ -1068,15 +1317,15 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:()=>{if(world)world.goal=routeA
 if(world)world.jump(routeAt(scrollY));
 
 /* the header turns solid where content slides under it */
-{const under=$$(innerWidth<860?'.stop:not(#start)':'#rooms,#work'),on=new Set();under.forEach(n=>ScrollTrigger.create({trigger:n,start:'top 60px',end:'bottom 0',onToggle:s=>{s.isActive?on.add(n):on.delete(n);$('header').classList.toggle('solid',on.size>0)}}))}
+{const under=$$(innerWidth<860?'.stop:not(#start)':'#rooms,#work,#log'),on=new Set();under.forEach(n=>ScrollTrigger.create({trigger:n,start:'top 60px',end:'bottom 0',onToggle:s=>{s.isActive?on.add(n):on.delete(n);$('header').classList.toggle('solid',on.size>0)}}))}
 
 /* rail */
 {
-  const names=[['start','Send'],['tinyhttp','TinyHTTP'],['compressor','Compressor'],['miniredis','MiniRedis'],['raftkv','RaftKV'],['servellm','ServeLLM'],['reply','Reply'],['rooms','Side rooms'],['work','All projects']];
+  const names=[['start','Send'],['tinyhttp','TinyHTTP'],['compressor','Compressor'],['miniredis','MiniRedis'],['raftkv','RaftKV'],['servellm','ServeLLM'],['reply','Reply'],['rooms','Side rooms'],['minigit','mini-git'],['myshell','MyShell'],['flatbed','Flatbed'],['work','All projects'],['log','How it got built']];
   for(const [id,n] of names){const li=el('li'),a=el('a');a.href='#'+id;a.setAttribute('aria-label',n);a.append(el('span','',n));li.append(a);$('.rail').append(li);
     ScrollTrigger.create({trigger:'#'+id,start:'top 50%',end:'bottom 50%',onToggle:s=>a.classList.toggle('on',s.isActive)})}
 }
-const landing=id=>{const n=$('#'+id),top=n.getBoundingClientRect().top+scrollY,narrow=innerWidth<860;return id==='start'?0:id==='rooms'?top+innerHeight*(narrow?.1:.12):narrow?top:id==='work'?top:top+innerHeight*.1};
+const landing=id=>{const n=$('#'+id),top=n.getBoundingClientRect().top+scrollY,narrow=innerWidth<860;return id==='start'?0:id==='rooms'?top+innerHeight*(narrow?.1:.12):narrow?(id==='work'?top+innerHeight*.5:id==='log'?top-70:top):id==='work'?top+innerHeight*.5:id==='log'?top-80:($('#'+id+' .plate')?.pin??99)<70?top-76:top+innerHeight*.1};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.hash.slice(1);if(!$('#'+id))return;e.preventDefault();glide(landing(id),1.8);history.replaceState(null,'','#'+id)});
 if(location.hash.length>1&&$('#'+CSS.escape(location.hash.slice(1))))requestAnimationFrame(()=>{scrollTo(0,landing(location.hash.slice(1)));measure();if(world)world.jump(routeAt(scrollY))});
 
@@ -1085,7 +1334,7 @@ $('#send').onsubmit=e=>{
   if(world)world.send();gsap.delayedCall(calmMotion?0:.55,()=>glide(landing('tinyhttp'),3.6));
 };
 $('#hatch').onclick=()=>{
-  $('#ocean').hidden=false;if(world)world.openHatch();ScrollTrigger.refresh();measure();$('#hatch').disabled=true;$('#hatch').textContent='The hatch is open';
+  $('#ocean').hidden=$('#breach').hidden=false;if(world)world.openHatch();ScrollTrigger.refresh();measure();$('#hatch').disabled=true;$('#hatch').textContent='The hatch is open';
   gsap.delayedCall(calmMotion?0:1.7,()=>glide($('#ocean').getBoundingClientRect().top+scrollY+innerHeight*(innerWidth<860?.42:.9),5));
 };
 
@@ -1093,7 +1342,7 @@ $('#hatch').onclick=()=>{
 if(!calmMotion)document.fonts.ready.then(()=>{
   const h=new SplitText('.hero h1',{type:'chars'});gsap.from(h.chars,{yPercent:-34,rotation:()=>gsap.utils.random(-9,9),duration:1.3,ease:'elastic.out(1,.55)',stagger:.06,onComplete:()=>h.revert()});
   $$('.plate h2').forEach(n=>{const s=new SplitText(n,{type:'words'});gsap.from(s.words,{yPercent:46,rotation:3,duration:.9,ease:'back.out(2.2)',stagger:.05,scrollTrigger:{trigger:n,start:'top 88%'},onComplete:()=>s.revert()})});
-  $$('.stop:not(#rooms):not(#work) .plate').forEach(n=>gsap.from(n,{rotationX:14,y:70,transformPerspective:900,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:n.parentNode,start:'top 95%',end:'top 35%',scrub:.4}}));
+  $$('.stop:not(#rooms):not(#work):not(#log) .plate').forEach(n=>gsap.from(n,{rotationX:14,y:70,transformPerspective:900,transformOrigin:'50% 100%',ease:'none',scrollTrigger:{trigger:n.parentNode,start:'top 95%',end:'top 35%',scrub:.4}}));
   ScrollTrigger.refresh();
 });
 

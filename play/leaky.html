@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>Leaky</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Secure code review practice. Each round shows a short piece of Python or JavaScript that may let an attacker in; you tap the leaking line and choose the fix, or say the code is safe. Deep violet page with a code panel, three fixes to choose from and a record of the kinds of security bug you miss.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--f:"Golos Text";--bg:light-dark(#fff,#120b26);--ink:light-dark(#120b26,#f0ecff);--mute:light-dark(#564c74,#b1a6d4);--line:light-dark(#e4dff4,#33285a);--field:light-dark(#fff,#120b26);--focus:light-dark(#c2410c,#ffb27a);--good:light-dark(#0a7a4b,#63d8a2);--bad:light-dark(#b3182f,#ff9aa5)}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:17px;font-weight:700;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+button,select,input[type=number],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--rad,6px);min-height:44px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){outline:1.5px solid var(--ink)}button:disabled{opacity:.45;cursor:default}button.main{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1.5px solid var(--ink);padding-block:4px}details:last-of-type{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"−"}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}.bar i{display:block;height:16px;background:var(--line);border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.z{background:#4a22c9;color:#fff;--ink:#fff;--bg:#4a22c9;--field:#5a34d6;--mute:#d6caff;--line:#7a59e6;--focus:#ffd84a;color-scheme:dark}.head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:14px}.head p{margin:6px 0 0}
+.code{background:#fff;border-radius:10px;padding:10px 0;overflow-x:auto;max-width:900px}.code button{all:unset;box-sizing:border-box;display:block;min-width:100%;width:max-content;font:15px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#120b26;white-space:pre;padding:5px 18px 5px 0;cursor:pointer}.code button::before{content:attr(data-n);display:inline-block;width:40px;padding-right:14px;box-sizing:border-box;text-align:right;color:#8478ab}@media(max-width:600px){.code button{font-size:13px;padding-block:7px}.code button::before{width:32px;padding-right:10px}}.code button:hover{background:#efeaff}.code button:focus-visible{outline:3px solid #c2410c;outline-offset:-3px}.code button.leak{background:#b3182f;color:#fff}.code button.leak::before{color:#fff}.code button.mine{background:#ffe3e6}.code.off button{cursor:default}
+.fx{display:grid;gap:8px;max-width:760px;margin-top:12px}.fx button{text-align:left;font-weight:600;line-height:1.35;padding:12px 16px}.end{background:#fff;color:#120b26;border-radius:10px;padding:18px 20px;margin-top:16px;max-width:900px;--ink:#120b26;--bg:#fff;--field:#fff}.end button{background:#120b26;color:#fff}.rec{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}.good{color:var(--good)}.bad{color:var(--bad)}
+</style>
+<main><section class="band z"><div class="in"><div class="head"><div><h1>Leaky</h1><p>One line may let a stranger in. Tap it, or say the code is safe.</p></div><b class="num" id="sc" style="flex:none"></b></div><h2 id="t"></h2><div class="code" id="c" role="group" aria-label="Code. Tap the line that leaks."></div><div class="row" style="margin-top:14px"><button class="main" id="ok" style="background:#fff;color:#4a22c9">This code is safe</button></div><div id="st" aria-live="polite"></div></div></section>
+<section class="band"><div class="in two"><div><h2>Four questions for any code</h2><ol><li><b>Where does this value come from?</b> If a stranger can choose it, treat it as hostile.</li><li><b>Where does it end up?</b> In a command, a query, a file path or a page?</li><li><b>Who is allowed to do this?</b> Logged in is not the same as allowed.</li><li><b>What if this leaks?</b> Passwords, keys and tokens need extra care.</li></ol><p>Try them on your own projects. Your overlay, Magic Box and the Quests page all take input from other people.</p></div><div><h2>What you miss</h2><div id="log"></div><p class="mute" style="font-size:14px;margin-top:12px">16 pieces of code, 4 of them safe. This page teaches finding and fixing, not attacking. Your record is saved in this browser only.</p></div></div></section></main>
+<script>
+{
+// ---------- bad: the text that marks the leaking line (null = the code is safe). fixes: the first one is right. ----------
+const CASES=[
+{id:'sql',k:'Injection',t:'Look up a user',l:'python',c:`def find_user(db, email):
+    query = f"SELECT id, name FROM users WHERE email = '{email}'"
+    row = db.execute(query).fetchone()
+    return row`,bad:'query = f',x:'Whatever someone types becomes part of the command. The database can\'t tell your SQL from theirs.',fixes:['Use a placeholder: db.execute("... WHERE email = ?", (email,))','Remove quote marks from the email first','Check that the email contains an @'],w:'A placeholder sends the command and the data separately, so data can never turn into a command. Cleaning text by hand always misses a case.'},
+{id:'sqlok',k:null,t:'Search products',l:'python',c:`def search(db, text, limit):
+    limit = min(int(limit), 50)
+    like = f"%{text}%"
+    query = "SELECT id, name FROM products WHERE name LIKE ? LIMIT ?"
+    return db.execute(query, (like, limit)).fetchall()`,bad:null,w:'The f-string looks scary, but it only builds a value. The value goes in through a placeholder, and the limit is forced to be a number.'},
+{id:'idor',k:'Missing check',t:'Show an invoice',l:'python',c:`@app.get("/invoices/<int:invoice_id>")
+@login_required
+def show_invoice(invoice_id):
+    invoice = db.get_invoice(invoice_id)
+    if invoice is None:
+        abort(404)
+    return render("invoice.html", invoice=invoice)`,bad:'db.get_invoice',x:'It checks that you are logged in, but never that the invoice is yours. Changing the number in the address shows other people\'s invoices.',fixes:['Only fetch it if it belongs to the logged-in user','Use long random invoice numbers','Hide the link from other users'],w:'Being logged in is not the same as being allowed. Check the owner on every request. Random numbers only make guessing slower. This is among the most common serious bugs on the web.'},
+{id:'idorok',k:null,t:'Delete a note',l:'python',c:`@app.post("/notes/<int:note_id>/delete")
+@login_required
+def delete_note(note_id):
+    note = db.get_note(note_id)
+    if note is None or note.owner_id != current_user.id:
+        abort(404)
+    db.delete_note(note_id)
+    return redirect("/notes")`,bad:null,w:'It checks the owner before it acts, and gives the same answer for "missing" and "not yours", so nobody learns which notes exist.'},
+{id:'path',k:'Trusting input',t:'Download a file',l:'python',c:`UPLOADS = Path("/srv/uploads")
+
+def download(name):
+    path = UPLOADS / name
+    if not path.exists():
+        abort(404)
+    return path.read_bytes()`,bad:'path = UPLOADS / name',x:'The name can point outside the folder, so this can hand out any file the program can read.',fixes:['Resolve the full path, then refuse it if it is outside UPLOADS','Refuse names longer than 100 characters','Check that the file exists first'],w:'Work out where the path really ends up, then compare that with the folder you meant. Better still, store files under names you made up yourself.'},
+{id:'pathok',k:null,t:'Show an avatar',l:'python',c:`AVATARS = Path("/srv/avatars").resolve()
+
+def avatar(name):
+    path = (AVATARS / name).resolve()
+    if not path.is_relative_to(AVATARS) or not path.is_file():
+        abort(404)
+    return path.read_bytes()`,bad:null,w:'It resolves the real path first and checks it afterwards. That order is what makes it safe.'},
+{id:'hash',k:'Weak secrets',t:'Save a password',l:'python',c:`def set_password(user, password):
+    if len(password) < 12:
+        raise ValueError("Too short")
+    user.password = hashlib.sha256(password.encode()).hexdigest()
+    user.save()`,bad:'sha256',x:'SHA-256 is built to be fast, so someone who steals the table can test billions of guesses a second. Equal passwords also look equal.',fixes:['Use a slow, salted password hash such as Argon2id or bcrypt','Run SHA-256 twice','Encrypt the password so you can read it later'],w:'A password hash should be slow and different for every user. And you should never be able to read a password back, not even yourself.'},
+{id:'token',k:'Weak secrets',t:'Reset link',l:'python',c:`def make_reset_token(user):
+    letters = string.ascii_letters + string.digits
+    token = "".join(random.choice(letters) for _ in range(32))
+    db.save_token(user.id, token, expires_in=900)
+    return token`,bad:'random.choice',x:'The random module is made for games and statistics. Its output can be predicted once someone has seen enough of it.',fixes:['Use secrets.token_urlsafe(32)','Make the token 64 letters long','Mix the current time into it'],w:'For anything secret, use the secrets module, which gets its randomness from the operating system. Length doesn\'t help if the numbers can be predicted.'},
+{id:'shell',k:'Injection',t:'Make a thumbnail',l:'python',c:`def thumbnail(video_name):
+    out = f"/tmp/{uuid4()}.jpg"
+    cmd = f"ffmpeg -i {video_name} -frames:v 1 {out}"
+    subprocess.run(cmd, shell=True, check=True)
+    return out`,bad:'shell=True',also:'cmd = f',x:'The file name is pasted into a line that a shell reads. A name with special characters stops being a name and becomes a command.',fixes:['Pass a list of arguments and drop shell=True','Put quote marks around the name','Only accept names ending in .mp4'],w:'With a list, the name is always one argument, whatever is in it. Quotes can be closed by the name itself. You will meet this one in your own video tools.'},
+{id:'xss',k:'Injection',t:'Show chat messages',l:'javascript',c:`function addMessage(msg) {
+  const row = document.createElement("div");
+  row.className = "message";
+  row.innerHTML = "<b>" + msg.user + "</b> " + msg.text;
+  chat.append(row);
+}`,bad:'innerHTML',x:'A chat message can contain HTML, and the page will run it for everyone watching. On a stream overlay, that is your screen.',fixes:['Create the elements and set textContent','Delete the word "script" from messages','Limit messages to 200 characters'],w:'textContent always shows text as text. Blocking words never works, because there are endless other ways to write it. Check your stream overlay for this.'},
+{id:'key',k:'Weak secrets',t:'Call the price service',l:'python',c:`API_URL = "https://prices.example/v1/quote"
+API_KEY = "live-EXAMPLE-ONLY"
+
+def get_price(symbol):
+    r = requests.get(API_URL, params={"symbol": symbol},
+                     headers={"X-Key": API_KEY}, timeout=5)
+    return r.json()["price"]`,bad:'API_KEY =',x:'The key is in the code, so it goes to GitHub with your next push. Deleting it later doesn\'t help, because Git keeps the history.',fixes:['Read it from an environment variable, and replace this key with a new one','Move it to the bottom of the file','Make the repository private'],w:'Keep keys out of the code, and treat any key that was ever committed as stolen. Replace it. Private repositories get shared, copied and made public.'},
+{id:'pickle',k:'Trusting input',t:'Load a saved game',l:'python',c:`@app.post("/load")
+def load_game():
+    data = request.get_data()
+    if len(data) > 100_000:
+        abort(413)
+    state = pickle.loads(data)
+    return render("game.html", state=state)`,bad:'pickle.loads',x:'Pickle can run code while it loads. Loading a file from a stranger means running a stranger\'s program.',fixes:['Use JSON and check the fields','Lower the size limit','Wrap it in try and except'],w:'Only unpickle files you made yourself. The same goes for old machine learning model files, so prefer safetensors for models you download.'},
+{id:'mass',k:'Trusting input',t:'Update a profile',l:'python',c:`@app.post("/profile")
+@login_required
+def update_profile():
+    for field, value in request.get_json().items():
+        setattr(current_user, field, value)
+    current_user.save()
+    return {"ok": True}`,bad:'setattr',also:'for field, value',x:'The sender chooses which fields to change. That includes the ones not on your form, such as is_admin.',fixes:['Only copy the fields you allow, such as name and bio','Remove is_admin from the form','Check that the values are text'],w:'Make a list of what may change and ignore the rest. The form on your page is a suggestion. Anyone can send anything.'},
+{id:'price',k:'Trusting input',t:'Place an order',l:'javascript',c:`app.post("/order", requireLogin, async (req, res) => {
+  const { items, total } = req.body;
+  if (!items.length) return res.status(400).end();
+  await payments.charge(req.user.card, total);
+  await orders.create(req.user.id, items, total);
+  res.json({ ok: true });
+});`,bad:'items, total }',also:'payments.charge',x:'The buyer\'s browser tells the server how much to charge. The buyer controls the browser.',fixes:['Add up the total on the server from your own prices','Check that the total is above zero','Calculate it in the page with better code'],w:'Never accept from the browser anything you can work out yourself. Prices, scores and roles belong to the server.'},
+{id:'hook',k:null,t:'Payment webhook',l:'python',c:`def webhook(request):
+    body = request.get_data()
+    sent = request.headers.get("X-Signature", "")
+    good = hmac.new(SECRET, body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(sent, good):
+        abort(401)
+    handle(json.loads(body))`,bad:null,w:'It checks the signature on the raw body before it reads anything, and compares in a way that doesn\'t leak timing. SHA-256 is fine here. It is only wrong for passwords.'},
+{id:'jwt',k:'Missing check',t:'Who is calling?',l:'python',c:`def current_user(request):
+    token = request.headers["Authorization"].removeprefix("Bearer ")
+    claims = jwt.decode(token, options={"verify_signature": False})
+    if claims["exp"] < time.time():
+        abort(401)
+    return db.get_user(claims["sub"])`,bad:'verify_signature',x:'The signature is the only thing that proves you issued the token. With the check off, anyone can write their own.',fixes:['Verify it with your key and name the allowed algorithm','Check the expiry before decoding','Send the token in a cookie instead'],w:'Someone switched this off while debugging and forgot. The code still works perfectly for honest users, so no normal test will ever notice.'},
+];
+
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), KEY='leaky-v1'; let S={log:[]}; try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{} const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}; let c,stage=0;
+function choose(){ const last={}; S.log.forEach((x,i)=>last[x.id]={i,w:x.win}); const p=S.log.at(-1)?.id, fresh=CASES.filter(x=>!last[x.id]); if(!S.log.length) return CASES[0]; if(fresh.length) return fresh[Math.random()*fresh.length|0]; const lost=CASES.filter(x=>!last[x.id].w&&x.id!==p); return (lost.length?lost:CASES.filter(x=>x.id!==p)).sort((a,b)=>last[a.id].i-last[b.id].i)[0]; }
+function open(x){ c=x; stage=0; $('t').textContent=c.t; $('c').className='code'; $('c').innerHTML=c.c.split('\n').map((l,i)=>`<button data-i="${i}" data-n="${i+1}">${esc(l)||' '}</button>`).join(''); $('ok').hidden=false; $('st').innerHTML=''; log(); }
+const lines=()=>c.c.split('\n'), leak=()=>lines().findIndex(l=>c.bad&&l.includes(c.bad));
+$('c').onclick=e=>{ const b=e.target.closest('[data-i]'); if(!b||stage) return; const l=lines()[+b.dataset.i]; if(!l.trim()) return; if(c.bad&&(l.includes(c.bad)||(c.also&&l.includes(c.also)))) return fix(); b.classList.add('mine'); end(false,c.bad?'Not that line.':'That line is fine.'); };
+$('ok').onclick=()=>{ if(!stage) end(!c.bad,c.bad?'It leaks.':'Right, it is safe.'); };
+function show(){ $('c').classList.add('off'); $('ok').hidden=true; const i=leak(); if(i>=0) $('c').children[i].classList.add('leak'); }
+function fix(){ stage=1; show(); const o=[0,1,2]; for(let i=2;i;i--){ const j=Math.random()*(i+1)|0; [o[i],o[j]]=[o[j],o[i]]; } $('st').innerHTML=`<h3 style="margin:16px 0 4px">Found it.</h3><p>${esc(c.x)}</p><p style="font-weight:700;margin:0">What really fixes it?</p><div class="fx">${o.map(i=>`<button data-f="${i}">${esc(c.fixes[i])}</button>`).join('')}</div>`; $('st').querySelector('.fx').onclick=e=>{ const b=e.target.closest('[data-f]'); if(b) end(b.dataset.f==='0',b.dataset.f==='0'?'Closed.':'That would not close it.',true); }; $('st').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function end(win,head,found){ stage=2; show(); S.log.push({id:c.id,win,at:Date.now()}); save(); $('st').innerHTML=`<div class="end"><h2>${head}</h2>${c.k?`<p><b>${esc(c.k)}.</b> ${found?'':esc(c.x)}</p><p><b>The fix:</b> ${esc(c.fixes[0])}.</p>`:''}<p>${esc(c.w)}</p><button id="nx">Next review</button></div>`; $('nx').onclick=()=>{ open(choose()); scrollTo({top:0,behavior:'instant'}); }; $('st').scrollIntoView({block:'nearest',behavior:'smooth'}); log(); }
+function log(){ const L=S.log,by={}; $('sc').textContent=L.length?`${L.filter(x=>x.win).length} of ${L.length}`:''; L.forEach(x=>{ const k=CASES.find(q=>q.id===x.id); if(!k) return; const n=k.k||'Safe code'; (by[n]=by[n]||[0,0])[1]++; if(x.win) by[n][0]++; }); $('log').innerHTML=L.length?Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[a,b]])=>`<div class="rec num"><span>${k}</span><b class="${a/b<.5?'bad':'good'}">${a} of ${b}</b></div>`).join(''):'<p class="mute">Review a few and the kind of hole you miss most shows up here first.</p>'; }
+open(choose());
+}
+</script>
+</body></html>

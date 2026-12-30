@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>Dead Link</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A network troubleshooting puzzle. A website will not load and exactly one thing is wrong, from Wi-Fi and DNS to firewalls and certificates. You run commands such as ping, dig, traceroute and curl, cross off suspects and name the fault in as few commands as possible. Coral page with a dark terminal and a list of suspects.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--f:"Manrope";--bg:light-dark(#fff,#24101a);--ink:light-dark(#24101a,#ffeef3);--mute:light-dark(#6a4c58,#cfadb9);--line:light-dark(#f0dfe5,#4b2b39);--field:light-dark(#fff,#24101a);--focus:light-dark(#0b57d0,#9cc9ff);--good:light-dark(#0a7a4b,#63d8a2);--bad:light-dark(#b3182f,#ff9aa5)}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:17px;font-weight:700;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+button,select,input[type=number],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--rad,6px);min-height:44px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){outline:1.5px solid var(--ink)}button:disabled{opacity:.45;cursor:default}button.main{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1.5px solid var(--ink);padding-block:4px}details:last-of-type{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"−"}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}.bar i{display:block;height:16px;background:var(--line);border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.z{background:#ff9aa8;color:#24101a;--ink:#24101a;--bg:#fff;--field:#fff;--mute:#5e2a38;--line:#d9707f;--focus:#24101a;color-scheme:light}.head p{margin:8px 0 18px;font-size:18px}
+.pl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}}
+#out{background:#24101a;color:#ffeef3;border-radius:10px;padding:14px;font:14px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;height:clamp(220px,38vh,340px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#out b{color:#ffb84d}
+.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.cm button{text-align:left;padding:8px 11px;line-height:1.3;font-weight:400;font-size:14px}.cm code{display:block;font:700 14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}@media(max-width:420px){.cm{grid-template-columns:minmax(0,1fr)}}
+.su{display:grid;gap:6px}.su div{display:grid;grid-template-columns:1fr auto;gap:6px}.su button{padding:8px 12px;font-size:15px;text-align:left;line-height:1.3}.su .x{text-align:center;font-weight:400}.su .out>button:first-child{text-decoration:line-through;opacity:.5}
+.end{background:#24101a;color:#fff;border-radius:10px;padding:18px 20px;margin-top:18px}.end code{font:14px "JetBrains Mono",ui-monospace,monospace;color:#ffb84d}.end button{background:#fff;color:#24101a}.rec{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}.good{color:var(--good)}.bad{color:var(--bad)}
+</style>
+<main><section class="band z"><div class="in"><div class="head"><h1>Dead Link</h1><p>shop.example won't open on this laptop. Exactly one thing is wrong. Find it with as few commands as you can.</p></div><div class="pl"><div><div id="out" tabindex="0" aria-live="polite" aria-label="Terminal"></div><div class="cm" id="cm"></div></div><div><h2>Suspects</h2><p style="font-size:15px">Cross off what you have ruled out. Tap a name when you are sure. You get one answer.</p><div class="su" id="su"></div></div></div><div id="end" aria-live="polite"></div></div></section>
+<section class="band"><div class="in two"><div><h2>Think in layers</h2><ol><li><b>Link.</b> Do I have an address?</li><li><b>Network.</b> Can I reach the router, then the internet?</li><li><b>Names.</b> Does the name turn into the right number?</li><li><b>Server.</b> Does the machine answer, and is the port open?</li><li><b>Security.</b> Is the certificate good, and is my clock right?</li><li><b>App.</b> Is the program behind it alive?</li></ol><p>You don't have to start at the bottom. One command in the middle can rule out half the list. That is binary search, and it is what a good engineer does without saying so.</p></div><div><h2>Read the silence</h2><p><b>"Refused" is good news.</b> The machine is there and told you no.</p><p><b>"Timed out" means nobody spoke.</b> Something dropped it, or nothing is there.</p><p><b>"Could not resolve" is about names.</b> The web server was never even asked.</p><h2 style="margin-top:24px">Your record</h2><div id="log"></div><p class="mute" style="font-size:14px;margin-top:12px">A simplified network. In real life many servers ignore ping on purpose, so a failed ping alone proves little. Your record is saved in this browser only.</p></div></div></section></main>
+<script>
+{
+// ---------- A pretend laptop, home router, internet and web server with exactly one thing wrong ----------
+const IP='203.0.113.80', GW='192.168.1.1', NAME='shop.example', ME='192.168.1.23';
+const FAULTS={
+wifi:{n:'Not on the Wi-Fi',d:'The laptop never got an address from the router.',fix:'Join the Wi-Fi again. An address starting with 169.254 means the laptop asked for one and nobody answered.',layer:'Link'},
+route:{n:'No way out',d:'The laptop has an address but no default route.',fix:'Add the default route or renew the address. Without it, only your own network can be reached.',layer:'Network'},
+isp:{n:'Internet line is down',d:'Your router works, but nothing beyond it does.',fix:'Restart the router, then call the internet company. Nothing on your laptop will fix this.',layer:'Network'},
+resolver:{n:'Name server is down',d:'Numbers work, names don\'t. The DNS server the laptop uses never answers.',fix:'Use another DNS server, such as 1.1.1.1 or 8.8.8.8.',layer:'Names'},
+record:{n:'The name does not exist',d:'DNS works for everything else, but this site has no record.',fix:'The owner must renew the domain or add the missing DNS record.',layer:'Names'},
+hosts:{n:'Old line in the hosts file',d:'DNS has the right address, but the laptop uses an old one from its own hosts file.',fix:'Delete the line from the hosts file. The laptop reads that file before it asks DNS.',layer:'Names'},
+server:{n:'The server is off',d:'The path is fine until the last step, where nobody is home.',fix:'Start the machine again. Other sites work, so your side is fine.',layer:'Server'},
+firewall:{n:'A firewall drops web traffic',d:'The server answers pings, but port 443 stays silent.',fix:'Open port 443 in the firewall. Silence means dropped. A quick refusal would mean nobody is listening.',layer:'Server'},
+stopped:{n:'The web program is not running',d:'The server is on and refuses port 443 at once.',fix:'Start the web server program and find out why it stopped. A fast "refused" means the machine is there but no program is listening.',layer:'Server'},
+cert:{n:'The certificate has expired',d:'The connection works, but the browser refuses to trust it.',fix:'Renew the certificate and automate the renewal. Never tell users to click past the warning.',layer:'Security'},
+app:{n:'The app behind it is broken',d:'Everything on the network is fine. The web server answers 502 because the app behind it is not answering.',fix:'Read the app\'s logs. This is no longer a network problem at all.',layer:'App'},
+clock:{n:'The laptop\'s clock is wrong',d:'Every secure site fails, because the laptop thinks it is 2019.',fix:'Set the clock to update by itself. Certificates have a start date, and yours are "not valid yet".',layer:'Security'},
+};
+const IDS=Object.keys(FAULTS), OLD='198.51.100.7';
+// What each command shows for each fault. Same command, same fault, same answer.
+const CMDS={
+ ip:{l:'ip address',a:'Do I have an address?',f:x=>x==='wifi'?'wlan0: 169.254.8.14/16\nNo address from the router.':`wlan0: ${ME}/24`},
+ route:{l:'ip route',a:'Which way out?',f:x=>x==='wifi'?'169.254.0.0/16 dev wlan0':x==='route'?'192.168.1.0/24 dev wlan0':`default via ${GW} dev wlan0\n192.168.1.0/24 dev wlan0`},
+ gw:{l:`ping ${GW}`,a:'Is my router there?',f:x=>x==='wifi'?'connect: Network is unreachable':'3 sent, 3 received, 0% lost, 2 ms'},
+ net:{l:'ping 1.1.1.1',a:'Does the internet answer?',f:x=>x==='wifi'||x==='route'?'connect: Network is unreachable':x==='isp'?'3 sent, 0 received, 100% lost':'3 sent, 3 received, 0% lost, 9 ms'},
+ dig:{l:`dig ${NAME}`,a:'What does DNS say?',f:x=>['wifi','route','isp','resolver'].includes(x)?'connection timed out; no servers could be reached':x==='record'?'status: NXDOMAIN\nNo such name.':`status: NOERROR\n${NAME}.  300  IN  A  ${IP}`},
+ dig2:{l:`dig @1.1.1.1 ${NAME}`,a:'What does another DNS say?',f:x=>['wifi','route','isp'].includes(x)?'connection timed out; no servers could be reached':x==='record'?'status: NXDOMAIN\nNo such name.':`status: NOERROR\n${NAME}.  300  IN  A  ${IP}`},
+ name:{l:`ping ${NAME}`,a:'Does the site\'s machine answer?',f:x=>['wifi','route','isp','resolver'].includes(x)?`ping: ${NAME}: Temporary failure in name resolution`:x==='record'?`ping: ${NAME}: Name or service not known`:x==='hosts'?`PING ${NAME} (${OLD})\n3 sent, 0 received, 100% lost`:x==='server'?`PING ${NAME} (${IP})\n3 sent, 0 received, 100% lost`:`PING ${NAME} (${IP})\n3 sent, 3 received, 0% lost, 31 ms`},
+ trace:{l:`traceroute ${IP}`,a:'Where does the path stop?',f:x=>x==='wifi'||x==='route'?'connect: Network is unreachable':x==='isp'?`1  ${GW}  2 ms\n2  * * *\n3  * * *`:x==='server'?`1  ${GW}  2 ms\n2  100.64.0.1  8 ms\n3  198.51.100.1  24 ms\n4  * * *`:`1  ${GW}  2 ms\n2  100.64.0.1  8 ms\n3  198.51.100.1  24 ms\n4  ${IP}  31 ms`},
+ port:{l:`nc -zv ${IP} 443`,a:'Is the web port open?',f:x=>x==='wifi'||x==='route'?'connect: Network is unreachable':['isp','server','firewall'].includes(x)?'Connection timed out':x==='stopped'?'Connection refused':'Connection succeeded'},
+ curl:{l:`curl -I https://${NAME}`,a:'What does the site say?',f:x=>['wifi','route','isp','resolver','record'].includes(x)?`curl: (6) Could not resolve host: ${NAME}`:['hosts','server','firewall'].includes(x)?'curl: (28) Connection timed out':x==='stopped'?'curl: (7) Failed to connect: Connection refused':x==='cert'?'curl: (60) SSL certificate problem: certificate has expired':x==='clock'?'curl: (60) SSL certificate problem: certificate is not yet valid':'HTTP/2 502\nBad Gateway'},
+ other:{l:'curl -I https://example.org',a:'Do other sites work?',f:x=>['wifi','route','isp','resolver'].includes(x)?'curl: (6) Could not resolve host: example.org':x==='clock'?'curl: (60) SSL certificate problem: certificate is not yet valid':'HTTP/2 200'},
+};
+const CK=Object.keys(CMDS);
+// Which faults are still possible after what you have seen
+const fits=seen=>IDS.filter(f=>seen.every(c=>CMDS[c.c].f(f)===c.out));
+const split=(set,c)=>{ const m={}; for(const f of set) (m[CMDS[c].f(f)]=m[CMDS[c].f(f)]||[]).push(f); return Object.values(m); };
+// Fewest commands on average, worked out by trying every possible plan
+const memo=new Map(); function plan(set){ if(set.length<=1) return{cost:0,c:null}; const k=set.join(); if(memo.has(k)) return memo.get(k); let best={cost:Infinity,c:null}; for(const c of CK){ const g=split(set,c); if(g.length<2) continue; const cost=1+g.reduce((s,x)=>s+x.length*plan(x).cost,0)/set.length; if(cost<best.cost-1e-9) best={cost,c}; } memo.set(k,best); return best; }
+// The commands a perfect player would run for this fault
+function perfect(f){ let set=IDS.slice(); const out=[]; while(set.length>1){ const c=plan(set).c; out.push(c); set=split(set,c).find(g=>g.includes(f)); } return out; }
+
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), KEY='dead-link-v1'; let S={log:[]}; try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{} const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}; let f,seen,off,done; const low=s=>s[0].toLowerCase()+s.slice(1);
+function choose(){ const n=x=>S.log.filter(l=>l.f===x).length, last=S.log.slice(-3).map(l=>l.f), P=IDS.filter(x=>!last.includes(x)), m=Math.min(...P.map(n)), q=P.filter(x=>n(x)<=m); return q[Math.random()*q.length|0]; }
+function start(){ f=choose(); seen=[]; off=new Set(); done=false; $('out').textContent='Nothing run yet. Pick a command below.\n'; $('end').innerHTML=''; draw(); log(); }
+function draw(){ $('cm').innerHTML=CK.map(c=>`<button data-c="${c}" ${done||seen.some(s=>s.c===c)?'disabled':''}><code>${esc(CMDS[c].l)}</code>${esc(CMDS[c].a)}</button>`).join(''); $('su').innerHTML=IDS.map(x=>`<div class="${off.has(x)?'out':''}"><button data-f="${x}" ${done?'disabled':''}>${esc(FAULTS[x].n)}</button><button class="x" data-x="${x}" ${done?'disabled':''} aria-label="${off.has(x)?'Put back':'Cross off'} ${esc(FAULTS[x].n)}">${off.has(x)?'Undo':'Rule out'}</button></div>`).join(''); }
+$('cm').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b||done) return; const c=b.dataset.c,o=CMDS[c].f(f); if(!seen.length) $('out').textContent=''; seen.push({c,out:o}); $('out').insertAdjacentHTML('beforeend',`<b>$ ${esc(CMDS[c].l)}</b>\n${esc(o)}\n\n`); $('out').scrollTop=1e6; draw(); };
+$('su').onclick=e=>{ const x=e.target.closest('[data-x]'),n=e.target.closest('[data-f]'); if(done) return; if(x){ const k=x.dataset.x; off.has(k)?off.delete(k):off.add(k); draw(); } else if(n) name(n.dataset.f); };
+function name(k){ done=true; const win=k===f, left=fits(seen), P=perfect(f); let enough=0; for(let i=0;i<=seen.length;i++) if(fits(seen.slice(0,i)).length===1){ enough=i; break; } const proof=left.length===1, F=FAULTS[f]; S.log.push({f,win,proof,n:seen.length,best:P.length,at:Date.now()}); save(); draw();
+  $('end').innerHTML=`<div class="end"><h2>${win?(proof?`Found it in ${seen.length} command${seen.length===1?'':'s'}.`:'Right, but that was a guess.'):`No. It was: ${esc(low(F.n))}.`}</h2><p>${esc(F.d)} ${esc(F.fix)}</p>${proof?(enough<seen.length?`<p>You already had enough after command ${enough}. The rest only told you what you knew.</p>`:''):`<p>What you had seen still fitted ${left.length} faults: ${left.map(x=>esc(low(FAULTS[x].n))).join(', ')}.</p>`}<p>${seen.length&&proof&&enough<=P.length?'Nobody could plan it better than that.':`A perfect player finds this one with ${P.map(c=>`<code>${esc(CMDS[c].l)}</code>`).join(', then ')}.`}</p><button id="nx">Next broken site</button></div>`; $('nx').onclick=()=>{ start(); scrollTo({top:0,behavior:'instant'}); }; log(); $('end').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function log(){ const L=S.log; if(!L.length){ $('log').innerHTML='<p class="mute">Each fault you find is listed here with how many commands it took.</p>'; return; } const g=L.filter(x=>x.win&&x.proof); $('log').innerHTML=`<p><b>${g.length} of ${L.length} proved.</b>${g.length?` You use ${(g.reduce((a,x)=>a+x.n,0)/g.length).toFixed(1)} commands on average. Perfect is 1.9.`:''}</p>`+L.slice(-7).reverse().map(x=>`<div class="rec"><span>${esc(FAULTS[x.f]?.n||'')}</span><b class="${x.win?'good':'bad'}">${x.win?(x.proof?x.n+' command'+(x.n===1?'':'s'):'Guessed'):'Missed'}</b></div>`).join(''); }
+start();
+}
+</script>
+</body></html>
